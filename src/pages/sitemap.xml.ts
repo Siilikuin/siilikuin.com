@@ -1,7 +1,7 @@
 import type { APIRoute } from "astro";
 import { SITE_URL } from "../lib/site";
 
-const PAGES = ["/", "/software", "/about", "/suomeksi", "/contact"];
+const PAGES = ["/", "/software", "/about", "/suomeksi", "/contact", "/privacy"];
 
 export const GET: APIRoute = () => {
   const urls = PAGES.map((path) => `  <url><loc>${SITE_URL}${path}</loc></url>`);

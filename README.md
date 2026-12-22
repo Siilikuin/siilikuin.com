@@ -67,6 +67,11 @@ the values in `private-details.json` can be read in `dist/`, and fails if one ca
 This keeps them from bots that read the website, not from anyone who reads this
 repository.
 
+## Privacy
+
+`src/pages/privacy.astro` describes what the analytics script really does
+(PostHog, cookieless, EU). Change the page when the script changes.
+
 ## Old addresses
 
 The blog and the case studies are gone (they are in git history). Their old
