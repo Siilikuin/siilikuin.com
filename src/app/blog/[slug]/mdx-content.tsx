@@ -1,5 +1,3 @@
-'use client'
-
 import { useMDXComponent } from 'next-contentlayer2/hooks'
 import './mdx-styles.css'
 

@@ -2,10 +2,7 @@ import Link from 'next/link'
 import { format, parseISO } from 'date-fns'
 import { allPosts } from 'contentlayer/generated'
 import { Metadata } from 'next'
-import CloudBackground from "../CloudBackground"
-import Header from "../../components/Header"
 import CTASection from "../../components/CTASection"
-import Footer from "../../components/Footer"
 
 export const metadata: Metadata = {
   title: 'Blog',
@@ -18,10 +15,7 @@ export default function BlogPage() {
     .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
 
   return (
-    <div className="min-h-screen bg-bg-base relative">
-      <CloudBackground />
-      <Header />
-      
+    <>
       <main className="px-8 md:px-12 py-16 max-w-7xl mx-auto relative z-10 mt-20">
         <section className="mb-16">
           <h1 className="text-4xl md:text-6xl font-bold text-fg-violet mb-6">
@@ -78,8 +72,6 @@ export default function BlogPage() {
 
         <CTASection />
       </main>
-
-      <Footer />
-    </div>
+    </>
   )
 }

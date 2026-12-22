@@ -1,10 +1,7 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
-import CloudBackground from "../CloudBackground";
-import Header from "../../components/Header";
+import Mascot from "../../components/Mascot";
 import CTASection from "../../components/CTASection";
-import Footer from "../../components/Footer";
 
 export const metadata: Metadata = {
   title: "About",
@@ -12,10 +9,7 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return (
-    <div className="min-h-screen bg-bg-base relative">
-      <CloudBackground />
-      <Header />
-
+    <>
       <main className="px-8 md:px-12 py-16 max-w-7xl mx-auto relative z-10 mt-20">
         <section className="mb-16">
           <h1 className="text-4xl md:text-6xl font-bold text-fg-violet mb-6">
@@ -39,7 +33,7 @@ export default function AboutPage() {
                 I&apos;ve worked across <Link href="https://www.nomentia.com/" className="underline hover:text-fg-violet transition-colors">fintech</Link>, <Link href="https://www.epic.com/" className="underline hover:text-fg-violet transition-colors">healthcare</Link>, and <Link href="https://www.teleste.com/" className="underline hover:text-fg-violet transition-colors">transportation</Link> - highly regulated industries where the cost of a single software bug can be catastrophic. This experience shaped my approach: build things that are maintainable, understandable, and actually solve the problem at hand.
               </p>
               <p className="text-sm md:text-base text-fg-gray mb-4">
-                I work with Go, Python, and TypeScript primarily, but I&apos;m tool-agnostic. The right tool is the one that
+                I work with Rust, Go, Python, and TypeScript primarily, but I&apos;m tool-agnostic. The right tool is the one that
                 gets the job done and doesn&apos;t create headaches six months later.
               </p>
               <p className="text-sm md:text-base text-fg-gray">
@@ -50,13 +44,7 @@ export default function AboutPage() {
             <div className="md:w-1/2">
               <div className="bg-bg-violet rounded-2xl p-12">
                 <div className="flex flex-col items-center">
-                  <Image
-                    src="/siili.png"
-                    alt="Siilikuin mascot"
-                    width={200}
-                    height={200}
-                    className="mb-4"
-                  />
+                  <Mascot size={200} className="mb-4 rounded-2xl" />
                   <p className="text-sm text-fg-gray text-center italic">
                     Siilikuin - like &apos;<Link href="https://en.wikipedia.org/wiki/Seelie" className="underline hover:text-fg-violet transition-colors">The Seelie Court</Link>&apos; plus my last name Quinn,
                     it means &apos;<Link href="https://longnow.org/talks/02007-tetlock/" className="underline hover:text-fg-violet transition-colors">hedgehog</Link>-like&apos; in Finnish.
@@ -81,8 +69,8 @@ export default function AboutPage() {
             <div className="bg-bg-white p-8 rounded-xl">
               <h3 className="text-xl md:text-2xl font-bold text-fg-violet mb-3">Tools That Matter</h3>
               <p className="text-sm md:text-base text-fg-gray">
-                Sometimes I build things because they should exist. Like <Link href="https://taskusanakirja.com/" className="underline hover:text-fg-violet transition-colors">Taskusanakirja</Link> - a Finnish-English dictionary
-                that actually works the way language learners need it to.
+                Sometimes I build things because they should exist. Like <Link href="https://taskusanakirja.com/" className="underline hover:text-fg-violet transition-colors">Taskusanakirja</Link> - a free Finnish-English dictionary
+                that actually works the way language learners need it to - and the rest of my <Link href="https://finnish.andrew-quinn.me/" className="underline hover:text-fg-violet transition-colors">Finnish learning tools</Link>.
               </p>
             </div>
           </div>
@@ -118,8 +106,6 @@ export default function AboutPage() {
 
         <CTASection />
       </main>
-
-      <Footer />
-    </div>
+    </>
   );
 }

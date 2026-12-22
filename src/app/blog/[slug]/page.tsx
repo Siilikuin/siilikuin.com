@@ -5,9 +5,6 @@ import { Metadata } from 'next'
 import Link from 'next/link'
 import { ChevronLeft } from 'lucide-react'
 import { MdxContent } from './mdx-content'
-import CloudBackground from "../../CloudBackground"
-import Header from "../../../components/Header"
-import Footer from "../../../components/Footer"
 import Comments from "../../../components/Comments"
 
 interface PostPageProps {
@@ -45,10 +42,7 @@ export default async function PostPage({ params }: PostPageProps) {
   }
 
   return (
-    <div className="min-h-screen bg-bg-base relative">
-      <CloudBackground />
-      <Header />
-      
+    <>
       <main className="px-8 md:px-12 py-16 max-w-4xl mx-auto relative z-10 mt-20">
         <Link 
           href="/blog"
@@ -91,8 +85,6 @@ export default async function PostPage({ params }: PostPageProps) {
           <Comments />
         </article>
       </main>
-
-      <Footer />
-    </div>
+    </>
   )
 }
