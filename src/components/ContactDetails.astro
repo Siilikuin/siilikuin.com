@@ -1,0 +1,184 @@
+---
+import { lock } from "../lib/puzzle";
+import privateDetails from "../lib/private-details.json";
+
+/*
+ * Email, booking link and business ID, shown after half a second of work in the
+ * visitor's browser: see lib/puzzle.ts. One puzzle unlocks all of them.
+ */
+const LABELS = {
+  en: {
+    show: "Show contact details",
+    working: "Working it out…",
+    why: "Your browser solves a small puzzle first, about half a second of work. It keeps the details away from bots.",
+    email: "Email",
+    copy: "Copy",
+    copied: "Copied",
+    copyFailed: "Copy failed",
+    call: "Call",
+    book: "Book a time on Calendly",
+    company: "Company",
+    owner: "Owner",
+    businessId: "Business ID (Y-tunnus)",
+    location: "Location",
+    country: "Finland",
+    fallback: "This needs JavaScript. You can still write to andrew, at this domain.",
+  },
+  fi: {
+    show: "Näytä yhteystiedot",
+    working: "Lasketaan…",
+    why: "Selaimesi ratkaisee ensin pienen laskutehtävän, noin puoli sekuntia. Se pitää tiedot poissa boteilta.",
+    email: "Sähköposti",
+    copy: "Kopioi",
+    copied: "Kopioitu",
+    copyFailed: "Kopiointi ei onnistunut",
+    call: "Puhelu",
+    book: "Varaa aika Calendlyssä",
+    company: "Yritys",
+    owner: "Omistaja",
+    businessId: "Y-tunnus",
+    location: "Sijainti",
+    country: "Suomi",
+    fallback: "Tämä vaatii JavaScriptin. Voit silti kirjoittaa: osoite on andrew, ja verkkotunnus on sama kuin tällä sivustolla.",
+  },
+};
+
+interface Props {
+  lang?: keyof typeof LABELS;
+}
+
+const labels = LABELS[Astro.props.lang ?? "en"];
+const puzzle = await lock(JSON.stringify(privateDetails));
+const link = "text-fg-seafoam underline hover:text-fg-violet transition-colors";
+---
+
+<contact-details
+  class="block"
+  data-salt={puzzle.salt}
+  data-iv={puzzle.iv}
+  data-data={puzzle.data}
+  data-working={labels.working}
+  data-copied={labels.copied}
+  data-copy-failed={labels.copyFailed}
+>
+  <div data-locked hidden>
+    <button
+      type="button"
+      data-show
+      class="bg-bg-seafoam text-fg-seafoam px-6 py-3 rounded-lg hover:opacity-90 transition-opacity cursor-pointer aria-disabled:cursor-progress"
+    >{labels.show}</button>
+    <p class="text-xs md:text-sm text-fg-gray mt-3">{labels.why}</p>
+  </div>
+
+  <dl data-details hidden tabindex="-1" class="details text-sm md:text-base outline-none">
+    <dt>{labels.email}</dt>
+    <dd class="flex flex-wrap items-center gap-x-3 gap-y-1">
+      <a data-email class:list={["text-lg md:text-xl", link]}></a>
+      <button
+        type="button"
+        data-copy
+        class="border border-fg-violet-soft text-fg-violet-soft px-3 py-1 rounded-lg text-sm hover:bg-fg-violet-soft hover:text-bg-base transition-colors cursor-pointer"
+      >{labels.copy}</button>
+      <span data-copy-status role="status" class="text-sm font-normal text-fg-gray"></span>
+    </dd>
+    <dt>{labels.call}</dt>
+    <dd><a data-calendly class={link}>{labels.book}</a></dd>
+    <dt>{labels.company}</dt>
+    <dd>Siilikuin</dd>
+    <dt>{labels.owner}</dt>
+    <dd>Andrew Quinn</dd>
+    <dt>{labels.businessId}</dt>
+    <dd data-business-id></dd>
+    <dt>{labels.location}</dt>
+    <dd>{labels.country}</dd>
+  </dl>
+
+  <p data-status role="status" class="min-h-6 mt-3 text-sm text-fg-gray"></p>
+  <p data-fallback class="text-fg-gray">{labels.fallback}</p>
+</contact-details>
+
+<style>
+  .details:not([hidden]) {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.75rem 2rem;
+    align-items: baseline;
+  }
+  .details dd {
+    color: var(--fg-violet);
+    font-weight: 500;
+    overflow-wrap: anywhere;
+  }
+  @media (width < 30rem) {
+    .details:not([hidden]) {
+      grid-template-columns: 1fr;
+      row-gap: 0;
+    }
+    .details dd {
+      margin-bottom: 0.75rem;
+    }
+  }
+</style>
+
+<script>
+  import { unlock } from "../lib/puzzle";
+  import type PrivateDetails from "../lib/private-details.json";
+
+  const MESSAGE_MS = 2000;
+
+  class ContactDetails extends HTMLElement {
+    #messageTimer = 0;
+
+    #part<T extends HTMLElement>(name: string) {
+      return this.querySelector<T>(`[data-${name}]`)!;
+    }
+
+    connectedCallback() {
+      // Without JavaScript or Web Crypto, the written-out hint stays instead.
+      if (!globalThis.crypto?.subtle) return;
+      this.#part("fallback").hidden = true;
+      this.#part("locked").hidden = false;
+      this.#part("show").addEventListener("click", () => this.#reveal());
+      this.#part("copy").addEventListener("click", () => this.#copy());
+    }
+
+    async #reveal() {
+      const show = this.#part("show");
+      if (show.getAttribute("aria-disabled")) return;
+      // Not `disabled`, which would drop the keyboard focus.
+      show.setAttribute("aria-disabled", "true");
+      this.#part("status").textContent = this.dataset.working!;
+      try {
+        const { salt, iv, data } = this.dataset;
+        const details: typeof PrivateDetails = JSON.parse(await unlock({ salt: salt!, iv: iv!, data: data! }));
+        const email = this.#part<HTMLAnchorElement>("email");
+        email.href = `mailto:${details.email}`;
+        email.textContent = details.email;
+        this.#part<HTMLAnchorElement>("calendly").href = details.calendly;
+        this.#part("business-id").textContent = details.businessId;
+        this.#part("details").hidden = false;
+        this.#part("details").focus();
+      } catch {
+        this.#part("fallback").hidden = false;
+      }
+      this.#part("locked").hidden = true;
+      this.#part("status").textContent = "";
+    }
+
+    async #copy() {
+      const { copied, copyFailed } = this.dataset;
+      const status = this.#part("copy-status");
+      let message = copied!;
+      try {
+        await navigator.clipboard.writeText(this.#part("email").textContent!);
+      } catch {
+        message = copyFailed!;
+      }
+      clearTimeout(this.#messageTimer);
+      status.textContent = message;
+      this.#messageTimer = window.setTimeout(() => (status.textContent = ""), MESSAGE_MS);
+    }
+  }
+
+  customElements.define("contact-details", ContactDetails);
+</script>

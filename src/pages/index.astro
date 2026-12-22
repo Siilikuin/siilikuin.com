@@ -1,63 +1,50 @@
 ---
 import CTASection from "../components/CTASection.astro";
+import TaskusanakirjaVideo from "../components/TaskusanakirjaVideo.astro";
 import Base from "../layouts/Base.astro";
 import { TASKUSANAKIRJA_URL } from "../lib/site";
-import TaskusanakirjaVideo from "../components/TaskusanakirjaVideo.astro";
 ---
 
 <Base>
-  <main class="relative z-10">
-    <section class="min-h-screen flex items-center justify-center px-8 md:px-12">
-      <div class="text-center">
-        <h1 class="text-4xl md:text-6xl font-bold text-fg-violet mb-6">
-          I build useful, no-nonsense software.
+  <main class="relative z-10 px-6 max-w-7xl mx-auto">
+    <!-- On a phone: heading, video, the rest. On a wide screen the video is beside the text. -->
+    <section class="lg:min-h-svh pt-28 pb-16 grid content-center gap-x-12 gap-y-6 lg:grid-cols-[5fr_7fr]">
+      <div class="lg:self-end">
+        <h1 class="text-4xl xl:text-5xl font-bold text-fg-violet mb-5">
+          I build useful, <span class="whitespace-nowrap">no-nonsense</span> software.
         </h1>
-        <p class="text-lg md:text-xl text-fg-gray mb-8 max-w-3xl mx-auto">
+        <p class="text-base md:text-lg text-fg-gray">
           Hi, I'm <a href="https://andrew-quinn.me/" class="underline hover:text-fg-violet transition-colors">Andrew Quinn</a>. Siilikuin (pronounced SEELIE-Quinn) is where I build software.
-          <br /><br />
+        </p>
+      </div>
+
+      <div class="lg:col-start-2 lg:row-start-1 lg:row-span-2 lg:self-center">
+        <p class="text-base md:text-lg text-fg-gray mb-3">
+          <span class="text-fg-violet font-medium">Latest shipped:</span>{" "}
+          <a href={TASKUSANAKIRJA_URL} class="underline hover:text-fg-violet transition-colors">Taskusanakirja</a>, a free
+          Finnish-English dictionary, right in your browser.
+        </p>
+        <TaskusanakirjaVideo />
+      </div>
+
+      <div class="lg:self-start">
+        <p class="text-base md:text-lg text-fg-gray mb-5">
           I build tools and apps that solve real problems, focusing on reliable, low-maintenance software, be it 100% local, 100% cloud-native, or anything in between.
         </p>
-        <p class="text-xl md:text-2xl text-fg-seafoam font-medium mb-8 max-w-3xl mx-auto">
+        <p class="text-base md:text-lg text-fg-seafoam font-medium mb-7">
           Preferred tools: Rust, Go, Python, TypeScript, or <a href="https://mcfunley.com/choose-boring-technology" class="underline hover:text-fg-violet transition-colors">whatever you're already using</a>.
         </p>
-        <div class="flex gap-4 justify-center">
-          <a href="https://calendly.com/andrew-siilikuin" class="border-2 border-transparent bg-bg-seafoam text-fg-seafoam px-6 py-3 rounded-lg hover:opacity-90 transition-opacity inline-block">
+        <div class="flex flex-wrap gap-4">
+          <a href="/contact" class="border-2 border-transparent bg-bg-seafoam text-fg-seafoam px-6 py-3 rounded-lg hover:opacity-90 transition-opacity inline-block">
             Let's talk
           </a>
           <a href="/software" class="border-2 border-fg-violet-soft text-fg-violet-soft px-6 py-3 rounded-lg hover:bg-fg-violet-soft hover:text-bg-base transition-all inline-block">
             What I've built
           </a>
         </div>
-        <p class="text-base md:text-lg text-fg-gray mt-12">
-          <span class="text-fg-violet font-medium">Latest shipped:</span>{" "}
-          <a href="https://taskusanakirja.com/" class="underline hover:text-fg-violet transition-colors">
-            Taskusanakirja: The Finnish-English dictionary you didn't know you needed
-          </a>, now free and running right in your browser.
-        </p>
       </div>
     </section>
 
-    <div class="px-8 md:px-12 max-w-7xl mx-auto">
-      <section class="mb-24 max-w-4xl mx-auto" aria-labelledby="taskusanakirja">
-        <h2 id="taskusanakirja" class="text-3xl md:text-4xl font-bold text-fg-violet mb-4 text-center">
-          Taskusanakirja in 34 seconds
-        </h2>
-        <p class="text-lg md:text-xl text-fg-gray mb-8 max-w-2xl mx-auto text-center">
-          A Finnish-English dictionary that answers on every key you press. Type a word the way you met it, and it
-          finds the base word.
-        </p>
-        <TaskusanakirjaVideo />
-        <div class="flex flex-wrap gap-4 justify-center mt-8">
-          <a href={TASKUSANAKIRJA_URL} class="border-2 border-transparent bg-bg-seafoam text-fg-seafoam px-6 py-3 rounded-lg hover:opacity-90 transition-opacity inline-block">
-            Try it, free
-          </a>
-          <a href="/case-studies/taskusanakirja-go-to-rust" class="border-2 border-fg-violet-soft text-fg-violet-soft px-6 py-3 rounded-lg hover:bg-fg-violet-soft hover:text-bg-base transition-all inline-block">
-            How it was built
-          </a>
-        </div>
-      </section>
-
-      <CTASection />
-    </div>
+    <CTASection />
   </main>
 </Base>

@@ -24,7 +24,7 @@ const MENU_ID = "mobile-menu";
     {
       navigation.map((item) => (
         <a
-          href={item.href}
+          href={item.href} lang={item.lang}
           class:list={["block px-4 py-3 font-medium hover:bg-bg-violet rounded-lg transition-colors", navItemColor(item)]}
         >
           {item.label}

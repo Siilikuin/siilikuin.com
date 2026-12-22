@@ -1,5 +1,4 @@
 export const SITE_URL = "https://siilikuin.com";
-export const CONTACT_URL = "https://calendly.com/andrew-siilikuin";
 export const TASKUSANAKIRJA_URL = "https://taskusanakirja.com/";
 
 /** First year of business, for the copyright line. */

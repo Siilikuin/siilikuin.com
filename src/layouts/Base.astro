@@ -7,14 +7,14 @@ import "../styles/globals.css";
 interface Props {
   title?: string;
   description?: string;
-  type?: "website" | "article";
+  lang?: "en" | "fi";
   noindex?: boolean;
 }
 
 const DEFAULT_DESCRIPTION =
   "Siilikuin is Andrew Quinn's one-man software company in Finland: useful, no-nonsense software, and the home of the Finnish-English dictionary Taskusanakirja.";
 
-const { title, description = DEFAULT_DESCRIPTION, type = "website", noindex } = Astro.props;
+const { title, description = DEFAULT_DESCRIPTION, lang = "en", noindex } = Astro.props;
 const fullTitle = title ? `Siilikuin | ${title}` : "Siilikuin";
 const path = Astro.url.pathname.replace(/\.html$/, "").replace(/^\/index$/, "/");
 const canonical = new URL(path, Astro.site).href;
@@ -27,7 +27,7 @@ const speculationRules = JSON.stringify({
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -39,7 +39,7 @@ const speculationRules = JSON.stringify({
     <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F1E8E9" />
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1A1625" />
     <meta property="og:site_name" content="Siilikuin" />
-    <meta property="og:type" content={type} />
+    <meta property="og:type" content="website" />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />

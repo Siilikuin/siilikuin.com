@@ -44,41 +44,34 @@ const OPEN_SOURCE = [
 ---
 
 <Base title="Software">
-  <main class="px-8 md:px-12 py-16 max-w-7xl mx-auto relative z-10 mt-20">
-    <section class="mb-16">
-      <h1 class="text-4xl md:text-6xl font-bold text-fg-violet mb-6">
-        Software
-      </h1>
-      <p class="text-lg md:text-xl text-fg-gray max-w-3xl">
-        Built and maintained by Siilikuin.
-      </p>
-    </section>
+  <main class="px-4 sm:px-8 md:px-12 pt-10 pb-16 max-w-7xl mx-auto relative z-10 mt-20">
+    <h1 class="text-4xl md:text-5xl font-bold text-fg-violet mb-8">Software</h1>
 
     <section class="mb-16">
-      <div class="bg-bg-white rounded-xl shadow-sm p-8 md:p-10">
-        <div class="flex flex-col md:flex-row items-start justify-between gap-6 mb-6">
+      <div class="bg-bg-white rounded-xl shadow-sm p-6 md:p-10">
+        <div class="grid lg:grid-cols-[5fr_7fr] gap-8 lg:gap-10 items-center mb-8">
           <div>
             <h2 class="text-2xl md:text-3xl font-bold text-fg-violet mb-2">
               Taskusanakirja
             </h2>
-            <p class="text-sm md:text-base text-fg-seafoam font-medium">
+            <p class="text-sm md:text-base text-fg-seafoam font-medium mb-4">
               Finnish-English dictionary for the browser and the terminal
             </p>
+            <p class="text-sm md:text-base text-fg-gray mb-6">
+              A modern, fast Finnish-English dictionary that searches keystroke-by-keystroke. Built because existing
+              options were either slow, cluttered with ads, or required a constant internet connection. Taskusanakirja
+              runs right in your browser, or as a single file in your terminal. Either way it works offline, and
+              it's free: no ads, no account, no tracking.
+            </p>
+            <a
+              href={TASKUSANAKIRJA_URL}
+              class="bg-bg-seafoam text-fg-seafoam px-6 py-3 rounded-lg hover:opacity-90 transition-opacity font-medium inline-block"
+            >
+              Open it →
+            </a>
           </div>
-          <a
-            href={TASKUSANAKIRJA_URL}
-            class="bg-bg-seafoam text-fg-seafoam px-6 py-3 rounded-lg hover:opacity-90 transition-opacity font-medium"
-          >
-            Open it →
-          </a>
+          <TaskusanakirjaVideo />
         </div>
-
-        <p class="text-sm md:text-base text-fg-gray mb-6">
-          A modern, fast Finnish-English dictionary that searches keystroke-by-keystroke. Built because existing
-          options were either slow, cluttered with ads, or required a constant internet connection. Taskusanakirja
-          runs right in your browser, or as a single file in your terminal. Either way it works offline, and
-          it's free: no ads, no account, no tracking.
-        </p>
 
         <div class="grid md:grid-cols-3 gap-6">
           <div>
@@ -105,8 +98,10 @@ const OPEN_SOURCE = [
           </div>
         </div>
 
-        <div id="minisign" class="mt-8 pt-6 border-t border-bg-gray">
-          <h3 class="text-sm md:text-base font-semibold text-fg-violet mb-2">Verify your download</h3>
+        <details class="mt-8 pt-6 border-t border-bg-gray">
+          <summary class="text-sm md:text-base font-semibold text-fg-violet cursor-pointer">Verify your download</summary>
+          <!-- The id is inside, so that a link to #minisign opens this. -->
+          <div id="minisign" class="pt-3">
           <p class="text-sm text-fg-gray mb-2">
             Every download is signed with minisign. This is the{" "}
             <a href="/minisign.pub" class="underline hover:text-fg-violet transition-colors">public key</a>.
@@ -117,12 +112,9 @@ const OPEN_SOURCE = [
             , which is hosted separately.
           </p>
           <code class="block text-xs md:text-sm text-fg-violet break-all">{MINISIGN_PUBLIC_KEY}</code>
-        </div>
+          </div>
+        </details>
       </div>
-    </section>
-
-    <section class="mb-16 max-w-4xl mx-auto">
-      <TaskusanakirjaVideo />
     </section>
 
     <section class="mb-20">

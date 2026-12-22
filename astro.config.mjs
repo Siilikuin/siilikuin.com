@@ -7,5 +7,11 @@ export default defineConfig({
   // as /software, the address it has always had.
   build: { format: "file", inlineStylesheets: "always" },
   trailingSlash: "never",
+  // Addresses that used to be live.
+  redirects: {
+    "/blog": "/software",
+    "/blog/taskusanakirja-code-signing-update": "/software",
+    "/case-studies": "/software",
+  },
   vite: { plugins: [tailwindcss()] },
 });

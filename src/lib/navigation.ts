@@ -1,18 +1,17 @@
-import { CONTACT_URL } from "./site";
-
 export interface NavItem {
   label: string;
   href: string;
   /** Contact stands out from the rest. */
   accent?: boolean;
+  /** Set when the label is not in English. */
+  lang?: string;
 }
 
 export const navigation: NavItem[] = [
   { label: "Software", href: "/software" },
-  { label: "Case Studies", href: "/case-studies" },
-  { label: "Blog", href: "/blog" },
   { label: "About", href: "/about" },
-  { label: "Contact", href: CONTACT_URL, accent: true },
+  { label: "Suomeksi", href: "/suomeksi", lang: "fi" },
+  { label: "Contact", href: "/contact", accent: true },
 ];
 
 export const navItemColor = (item: NavItem) =>

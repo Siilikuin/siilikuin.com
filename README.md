@@ -25,7 +25,8 @@ npm run preview  # look at exactly what will be published
 | `src/pages/` | The pages. A file that starts with `_` is a draft and is not published. |
 | `src/layouts/Base.astro` | The clouds, header and footer around every page |
 | `src/styles/globals.css` | Colours for light and dark mode |
-| `src/content/blog/`, `src/content/case-studies/` | Articles in Markdown. `draft: true` hides one. |
+| `src/lib/private-details.json` | Email, booking link and business ID: see below |
+| `src/assets/andrew.jpg` | A photo of Andrew. Add one and it appears on About and Contact. |
 | `public/minisign.pub` | Public key for [Taskusanakirja](https://taskusanakirja.com/) downloads |
 | `assets/siili.png` | The original hedgehog; the site serves the small copies in `public/` |
 | `drafts/` | An unused city background, from when the site was React |
@@ -56,4 +57,17 @@ convert -size 512x512 xc:'#F1E8E9' \( /tmp/siili.png -resize 470x470 \) -gravity
 The first step cuts out the white background and leaves a white edge, so that the
 dark spikes show up on a dark page.
 
-Comments on blog posts use Giscus: see [GISCUS_SETUP.md](GISCUS_SETUP.md).
+## Email, booking link and business ID
+
+`ContactDetails.astro` puts these in the page encrypted, and a visitor's browser
+does about half a second of work to show them (`src/lib/puzzle.ts`). To use them
+anywhere else, link to `/contact`. `npm run build` ends by checking that none of
+the values in `private-details.json` can be read in `dist/`, and fails if one can.
+
+This keeps them from bots that read the website, not from anyone who reads this
+repository.
+
+## Old addresses
+
+The blog and the case studies are gone (they are in git history). Their old
+addresses forward to `/software`: see `redirects` in `astro.config.mjs`.
