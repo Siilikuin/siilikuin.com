@@ -5,10 +5,8 @@
 name: Deploy Next.js site to Pages
 
 on:
-  # Runs on pushes targeting the default branch
-  push:
-    branches: ["master"]
-
+  # Manual only: deploy.yml already deploys every push to master, and with both
+  # on, each push was built and deployed twice.
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
 
