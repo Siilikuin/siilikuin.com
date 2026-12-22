@@ -1,0 +1,24 @@
+---
+import { VIDEO_URL, VIDEO_YOUTUBE_URL } from "../lib/site";
+
+/* Served from our own storage: nothing but the poster loads until someone
+   presses play, and no YouTube cookies. The video has captions and no sound. */
+---
+
+<figure>
+  <video
+    class="w-full h-auto rounded-xl shadow-lg bg-black"
+    controls
+    playsinline
+    preload="none"
+    width="1920"
+    height="1080"
+    poster="/taskusanakirja-video.webp"
+    aria-label="Taskusanakirja demo: searching for Finnish words in the browser and on a phone"
+  >
+    <source src={VIDEO_URL} type="video/mp4" />
+  </video>
+  <figcaption class="text-sm text-fg-gray mt-3 text-center">
+    34 seconds, no sound. Also <a href={VIDEO_YOUTUBE_URL} class="underline hover:text-fg-violet transition-colors">on YouTube</a>.
+  </figcaption>
+</figure>

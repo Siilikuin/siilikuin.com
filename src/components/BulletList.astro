@@ -1,0 +1,18 @@
+---
+interface Props {
+  items: string[];
+}
+
+const { items } = Astro.props;
+---
+
+<ul class="text-xs md:text-sm text-fg-gray space-y-1">
+  {
+    items.map((item) => (
+      <li class="flex items-start">
+        <span class="text-fg-seafoam mr-2" aria-hidden="true">•</span>
+        <span>{item}</span>
+      </li>
+    ))
+  }
+</ul>

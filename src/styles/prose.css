@@ -1,0 +1,221 @@
+/* Article Typography Styles */
+.prose {
+  max-width: none;
+  color: var(--fg-gray);
+  line-height: 1.75;
+  font-size: 1rem;
+}
+
+/* Headings */
+.prose h1,
+.prose h2,
+.prose h3,
+.prose h4,
+.prose h5,
+.prose h6 {
+  color: var(--fg-violet);
+  font-weight: 700;
+  line-height: 1.2;
+  margin-top: 0;
+  margin-bottom: 0.75rem;
+}
+
+.prose h1 {
+  font-size: 2.25rem;
+  margin-bottom: 1.5rem;
+  margin-top: 0;
+}
+
+.prose h2 {
+  font-size: 1.875rem;
+  margin-bottom: 1rem;
+  margin-top: 2rem;
+}
+
+.prose h3 {
+  font-size: 1.5rem;
+  margin-bottom: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.prose h4 {
+  font-size: 1.25rem;
+  margin-bottom: 0.5rem;
+  margin-top: 1.25rem;
+}
+
+/* Paragraphs */
+.prose p {
+  margin-bottom: 1.25rem;
+  line-height: 1.8;
+}
+
+/* Links */
+.prose a {
+  color: var(--fg-seafoam);
+  text-decoration: underline;
+  transition: color 0.15s ease;
+}
+
+.prose a:hover {
+  color: var(--fg-violet);
+  text-decoration: none;
+}
+
+/* Lists */
+.prose ul,
+.prose ol {
+  margin-top: 1.25rem;
+  margin-bottom: 1.25rem;
+  padding-left: 1.625rem;
+}
+
+.prose ul {
+  list-style-type: disc;
+}
+
+.prose ol {
+  list-style-type: decimal;
+}
+
+.prose li {
+  margin-top: 0.5rem;
+  margin-bottom: 0.5rem;
+  line-height: 1.75;
+}
+
+.prose li::marker {
+  color: var(--fg-seafoam);
+}
+
+.prose ul ul,
+.prose ul ol,
+.prose ol ul,
+.prose ol ol {
+  margin-top: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+/* Strong/Bold */
+.prose strong {
+  color: var(--fg-violet);
+  font-weight: 600;
+}
+
+/* Emphasis/Italic */
+.prose em {
+  font-style: italic;
+}
+
+/* Code */
+.prose code {
+  color: var(--fg-seafoam);
+  background-color: var(--bg-seafoam);
+  padding: 0.125rem 0.375rem;
+  border-radius: 0.25rem;
+  font-size: 0.875rem;
+  font-family: var(--font-mono), monospace;
+}
+
+/* Code blocks */
+.prose pre {
+  background-color: var(--bg-gray);
+  color: var(--fg-violet);
+  padding: 1rem;
+  border-radius: 0.5rem;
+  overflow-x: auto;
+  margin-top: 1.5rem;
+  margin-bottom: 1.5rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.prose pre code {
+  background-color: transparent;
+  padding: 0;
+  color: inherit;
+  font-size: inherit;
+}
+
+/* Blockquotes */
+.prose blockquote {
+  border-left: 4px solid var(--fg-seafoam);
+  padding-left: 1rem;
+  margin-left: 0;
+  margin-right: 0;
+  margin-top: 1.5rem;
+  margin-bottom: 1.5rem;
+  font-style: italic;
+  color: var(--fg-gray);
+}
+
+.prose blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+/* Horizontal rules */
+.prose hr {
+  border: none;
+  border-top: 1px solid var(--bg-gray);
+  margin: 2rem 0;
+}
+
+/* Tables */
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.prose thead {
+  border-bottom: 2px solid var(--bg-gray);
+}
+
+.prose th {
+  text-align: left;
+  padding: 0.75rem;
+  font-weight: 600;
+  color: var(--fg-violet);
+}
+
+.prose td {
+  padding: 0.75rem;
+  border-bottom: 1px solid var(--bg-gray);
+}
+
+.prose tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Images */
+.prose img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 0.5rem;
+  margin-top: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+/* Responsive adjustments */
+@media (min-width: 768px) {
+  .prose {
+    font-size: 1.125rem;
+  }
+  
+  .prose h1 {
+    font-size: 2.5rem;
+  }
+  
+  .prose h2 {
+    font-size: 2rem;
+  }
+  
+  .prose h3 {
+    font-size: 1.75rem;
+  }
+  
+  .prose h4 {
+    font-size: 1.5rem;
+  }
+}

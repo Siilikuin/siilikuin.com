@@ -33,19 +33,19 @@ Giscus needs to be configured on your GitHub repository before comments will wor
 
 ## Step 4: Update the Comments Component
 
-Edit `/src/components/Comments.tsx` and replace:
-- `repoId="PENDING"` with your actual `data-repo-id`
-- `categoryId="PENDING"` with your actual `data-category-id`
+Edit `/src/components/Comments.astro` and replace:
+- `data-repo-id` with your actual `data-repo-id`
+- `data-category-id` with your actual `data-category-id`
 
 Example:
-```tsx
-<Giscus
-  repo="Siilikuin/siilikuin.com"
-  repoId="R_kgDON0XJKA"  // <- Your actual repo ID
-  category="Announcements"
-  categoryId="DIC_kwDON0XJKM4CltMw"  // <- Your actual category ID
+```html
+<script
+  data-repo="Siilikuin/siilikuin.com"
+  data-repo-id="R_kgDON0XJKA"  // <- Your actual repo ID
+  data-category="Announcements"
+  data-category-id="DIC_kwDON0XJKM4CltMw"  // <- Your actual category ID
   // ... rest of config
-/>
+></script>
 ```
 
 ## Step 5: Test
