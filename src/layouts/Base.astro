@@ -54,6 +54,8 @@ const speculationRules = JSON.stringify({
       } catch (e) { /* Storage can be blocked. */ }
     </script>
     <script is:inline type="speculationrules" set:html={speculationRules} />
+    {/* From quinn-design (js/analytics.js): change it there. /privacy says what it records. */}
+    <script is:inline src="/analytics.js" defer></script>
   </head>
   <body class="antialiased">
     <div class="min-h-screen relative">
