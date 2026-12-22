@@ -26,7 +26,7 @@ npm run preview  # look at exactly what will be published
 | `src/layouts/Base.astro` | The clouds, header and footer around every page |
 | `src/styles/globals.css` | Colours for light and dark mode |
 | `src/lib/private-details.json` | Email, booking link and business ID: see below |
-| `src/assets/andrew.jpg` | A photo of Andrew. Add one and it appears on About and Contact. |
+| `src/assets/andrew.jpg` | The portrait on About and Contact, made with AI from photos of Andrew. Replace or remove the file to change it. |
 | `public/minisign.pub` | Public key for [Taskusanakirja](https://taskusanakirja.com/) downloads |
 | `assets/siili.png` | The original hedgehog; the site serves the small copies in `public/` |
 | `drafts/` | An unused city background, from when the site was React |
