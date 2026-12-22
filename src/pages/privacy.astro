@@ -1,7 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 
-/* Must match js/analytics.js, the script that counts visits. Change both together. */
+/* Must match public/analytics.js, the script that counts visits. Change both together. */
 const link = "underline hover:text-fg-violet transition-colors";
 ---
 
@@ -19,7 +19,7 @@ const link = "underline hover:text-fg-violet transition-colors";
       <p>
         I use <a href="https://posthog.com/privacy" class={link}>PostHog</a> to see which pages are read, which sites
         visitors come from, and which downloads, videos and outside links they open. It also records the type of browser,
-        system and screen, the language, the time zone, and roughly where in the world a visit came from.
+        system and screen, the language, the time zone, and how fast the page loaded.
       </p>
       <p>
         It runs in cookieless mode, which stores nothing in your browser. PostHog turns your IP address and browser type
