@@ -12,29 +12,23 @@
   --fg-violet: #2A2340ff;      /* Dark violet - primary headings (darker than original) */
   --fg-violet-soft: #433B61ff; /* Original violet - secondary headings */
   --fg-gray: #4A5268ff;        /* Dark gray - body text (darker than original) */
-  --fg-seafoam: #1A7A8Cff;     /* Dark seafoam - links/accents (much darker) */
+  --fg-seafoam: #13606Fff;     /* Dark seafoam - links/accents, readable on a cloud too */
   --fg-white: #FEFEFEff;       /* White - text on dark backgrounds */
 }
 
+/* Point at the variables above, so that the classes follow light and dark mode.
+   (@theme cannot be put inside a media query: the last one always wins.) */
 @theme inline {
-  /* Background colors */
-  --color-bg-base: #F1E8E9ff;
-  --color-bg-white: #FEFEFEff;
-  --color-bg-violet: #E8E5F0ff;
-  --color-bg-gray: #E5E8EFff;
-  --color-bg-seafoam: #E5F7FAff;
-  
-  /* Foreground colors */
-  --color-fg-violet: #2A2340ff;
-  --color-fg-violet-soft: #433B61ff;
-  --color-fg-gray: #4A5268ff;
-  --color-fg-seafoam: #1A7A8Cff;
-  --color-fg-white: #FEFEFEff;
-  
-  /* Fonts */
-  --font-sans: var(--font-inter);
-  --font-heading: var(--font-nunito);
-  --font-mono: var(--font-jetbrains-mono);
+  --color-bg-base: var(--bg-base);
+  --color-bg-white: var(--bg-white);
+  --color-bg-violet: var(--bg-violet);
+  --color-bg-gray: var(--bg-gray);
+  --color-bg-seafoam: var(--bg-seafoam);
+  --color-fg-violet: var(--fg-violet);
+  --color-fg-violet-soft: var(--fg-violet-soft);
+  --color-fg-gray: var(--fg-gray);
+  --color-fg-seafoam: var(--fg-seafoam);
+  --color-fg-white: var(--fg-white);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -52,20 +46,6 @@
     --fg-seafoam: #84DEF0ff;
     --fg-white: #FEFEFEff;
   }
-  
-  @theme inline {
-    --color-bg-base: #1A1625ff;
-    --color-bg-white: #2A2340ff;
-    --color-bg-violet: #332C4Aff;
-    --color-bg-gray: #3A3F52ff;
-    --color-bg-seafoam: #1A4A54ff;
-    
-    --color-fg-violet: #E8E5F0ff;
-    --color-fg-violet-soft: #C8C3D8ff;
-    --color-fg-gray: #A8B3D1ff;
-    --color-fg-seafoam: #84DEF0ff;
-    --color-fg-white: #FEFEFEff;
-  }
 }
 
 body {
@@ -74,10 +54,16 @@ body {
   font-family: Arial, Helvetica, sans-serif;
 }
 
-/* Static purple gradient background on mobile */
-@media (max-width: 768px) {
-  body {
-    background: linear-gradient(135deg, var(--bg-base) 0%, var(--bg-violet) 50%, var(--bg-base) 100%);
-    background-attachment: fixed;
-  }
+.mobile-menu {
+  inset: 72px 0 0 auto;
+  width: 20rem;
+  max-width: 90vw;
+  height: auto;
+  margin: 0;
+  border: 0;
+  overflow-y: auto;
+}
+
+.mobile-menu::backdrop {
+  background: rgb(0 0 0 / 0.2);
 }

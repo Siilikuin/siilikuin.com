@@ -1,5 +1,7 @@
-import Image from "next/image";
 import Link from "next/link";
+import { FOUNDED_YEAR } from "../lib/site";
+import CloudToggle from "./CloudToggle";
+import Mascot from "./Mascot";
 
 export default function Footer() {
   return (
@@ -7,13 +9,7 @@ export default function Footer() {
       <div className="max-w-7xl mx-auto grid md:grid-cols-3 gap-8">
         <div>
           <div className="flex items-center gap-2 mb-4">
-            <Image
-              src="/siili.png"
-              alt="Siilikuin mascot"
-              width={32}
-              height={32}
-              className="rounded"
-            />
+            <Mascot size={32} className="rounded" />
             <h3 className="text-xl md:text-2xl font-bold text-bg-gray">Siilikuin</h3>
           </div>
           <p className="text-sm md:text-base text-bg-gray">
@@ -33,17 +29,20 @@ export default function Footer() {
           <h4 className="text-sm md:text-base font-semibold mb-3 text-bg-gray">Contact</h4>
           <ul className="space-y-2 text-sm md:text-base text-bg-gray">
             <li><Link href="https://calendly.com/andrew-siilikuin" className="hover:text-bg-seafoam transition-colors">Schedule a call</Link></li>
-            <li>andrew@siilikuin.com</li>
+            <li><a href="mailto:andrew@siilikuin.com" className="hover:text-bg-seafoam transition-colors">andrew@siilikuin.com</a></li>
           </ul>
         </div>
       </div>
       <div className="max-w-7xl mx-auto mt-8 pt-8 border-t border-bg-gray/20">
         <p className="text-center text-sm md:text-base text-bg-gray">
-          © 2022-2025 Siilikuin. All rights reserved.
+          © {FOUNDED_YEAR}-{new Date().getFullYear()} Siilikuin. All rights reserved.
         </p>
         <p className="text-center text-bg-gray text-xs md:text-sm mt-2">
           Business: Siilikuin, Finnish Y-tunnus / business ID: 3372332-8<br />
           Location: Finland
+        </p>
+        <p className="text-center text-bg-gray text-xs md:text-sm mt-2">
+          <CloudToggle />
         </p>
       </div>
     </footer>

@@ -1,16 +1,10 @@
-import Image from "next/image";
 import Link from "next/link";
+import Mascot from "./Mascot";
 
 export default function CTASection() {
   return (
     <section className="text-center mb-20">
-      <Image 
-        src="/siili.png" 
-        alt="Siilikuin mascot" 
-        width={120} 
-        height={120}
-        className="mx-auto mb-6"
-      />
+      <Mascot size={120} className="mx-auto mb-6 rounded-2xl" />
       <h2 className="text-3xl md:text-4xl font-bold text-fg-violet mb-4">
         Got a project in mind?
       </h2>

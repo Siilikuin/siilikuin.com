@@ -1,94 +1,62 @@
-@keyframes drift-right {
-  from {
-    transform: translateX(-100%);
-  }
-  to {
-    transform: translateX(100vw);
-  }
-}
-
-@keyframes drift-left {
-  from {
-    transform: translateX(100vw);
-  }
-  to {
-    transform: translateX(-100%);
-  }
-}
-
-@keyframes float-up-down {
-  0%, 100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-20px);
-  }
-}
-
 .cloud-container {
   position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
+  inset: 0 0 auto;
+  /* Not 100%: that changes as a phone's address bar slides away, and every
+     cloud would be laid out again in the middle of a scroll. */
+  height: 100vh;
+  height: 100lvh;
   overflow: hidden;
+  contain: strict;
   pointer-events: none;
   z-index: 0;
 }
 
 .cloud {
+  --scale: 1;
+  /* From just outside the left edge to just outside the right edge. */
+  --from: translate3d(-100%, 0, 0);
+  --to: translate3d(100vw, 0, 0);
   position: absolute;
-  opacity: 0.08;
+  left: 0;
+  width: calc(var(--w) * var(--scale));
+  height: calc(var(--h) * var(--scale));
+  /* Where it rests for people who asked for less motion. */
+  transform: translate3d(calc(var(--start) * (100vw + 100%) - 100%), 0, 0);
 }
 
-.cloud-1 {
-  top: 10%;
-  animation: drift-right 120s linear infinite;
+.cloud-to-left {
+  --from: translate3d(100vw, 0, 0);
+  --to: translate3d(-100%, 0, 0);
 }
 
-.cloud-2 {
-  top: 25%;
-  animation: drift-left 150s linear infinite;
+@media (prefers-reduced-motion: no-preference) {
+  .cloud {
+    animation: cloud-drift var(--duration) linear infinite;
+    /* A negative delay starts each cloud part of the way across. */
+    animation-delay: calc(var(--duration) * var(--start) * -1);
+  }
+
+  [data-clouds="paused"] .cloud {
+    animation-play-state: paused;
+  }
 }
 
-.cloud-3 {
-  top: 45%;
-  animation: drift-right 180s linear infinite;
+@keyframes cloud-drift {
+  from {
+    transform: var(--from);
+  }
+  to {
+    transform: var(--to);
+  }
 }
 
-.cloud-4 {
-  top: 60%;
-  animation: drift-left 140s linear infinite;
-}
-
-.cloud-5 {
-  top: 75%;
-  animation: drift-right 160s linear infinite;
-}
-
-.cloud-6 {
-  top: 35%;
-  animation: drift-left 130s linear infinite;
-}
-
-.cloud-layer-back {
-  opacity: 0.06;
-  transform: scale(0.8);
-}
-
-.cloud-layer-mid {
-  opacity: 0.08;
-  transform: scale(1);
-}
-
-.cloud-layer-front {
-  opacity: 0.1;
-  transform: scale(1.2);
-}
-
-/* Disable clouds entirely on mobile for performance */
+/* Phones: six clouds at 60 % size, about a fifth of the pixels to draw. */
 @media (max-width: 768px) {
-  .cloud-container {
+  .cloud {
+    --scale: 0.6;
+  }
+
+  .cloud:nth-child(n + 7) {
     display: none;
   }
 }
