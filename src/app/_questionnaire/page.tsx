@@ -2,8 +2,6 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import Header from '../../components/Header';
-import Footer from '../../components/Footer';
 
 const questions = [
   {
@@ -94,9 +92,7 @@ export default function Questionnaire() {
   const progress = ((currentQuestion + 1) / questions.length) * 100;
 
   return (
-    <div className="min-h-screen bg-bg-base relative">
-      <Header />
-      
+    <>
       <main className="px-8 md:px-12 py-16 max-w-4xl mx-auto relative z-10 mt-20">
         <div className="bg-bg-white rounded-2xl shadow-lg p-8 md:p-12">
           <div className="mb-8">
@@ -151,8 +147,6 @@ export default function Questionnaire() {
           </p>
         </div>
       </main>
-
-      <Footer />
-    </div>
+    </>
   );
 }

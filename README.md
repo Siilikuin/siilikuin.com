@@ -1,36 +1,53 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# siilikuin.com
 
-## Getting Started
+The website of [Siilikuin](https://siilikuin.com/). Next.js, exported to static
+files and served from GitHub Pages behind Cloudflare.
 
-First, run the development server:
+## Working on it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm ci
+npm run dev      # http://localhost:3000
+npm run lint
+npm run build    # writes the finished site to out/
+npx serve out    # look at exactly what will be published
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Publishing
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+**Every push to `master` on GitHub publishes the site**
+(`.github/workflows/deploy.yml`). `nextjs.yml` does the same job but only runs
+when started by hand.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Where things are
 
-## Learn More
+| Path | What |
+|---|---|
+| `src/app/*/page.tsx` | The pages. A folder that starts with `_` is a draft and is not published. |
+| `src/app/layout.tsx` | The clouds, header and footer around every page |
+| `src/app/globals.css` | Colours for light and dark mode |
+| `content/blog/*.mdx` | Blog posts. `draft: true` hides one. |
+| `public/minisign.pub` | Public key for [Taskusanakirja](https://taskusanakirja.com/) downloads |
+| `assets/siili.png` | The full-size hedgehog; the site serves the small copies in `public/` |
 
-To learn more about Next.js, take a look at the following resources:
+taskusanakirja.com tells people to compare its signing key with the copy here.
+If that key ever changes, change `public/minisign.pub` and
+`MINISIGN_PUBLIC_KEY` in `src/lib/site.ts` too.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## The clouds
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+`CloudBackground.tsx` is plain HTML and `clouds.css` moves it, with `transform`
+only, so no JavaScript runs while they drift. What they cost is the number of
+pixels drawn per frame: before adding or enlarging one, try it on a phone.
+Phones show the first six clouds at 60 % size. The clouds stand still for people
+who ask their system for less motion, and the footer has a pause button.
 
-## Deploy on Vercel
+## Hedgehog images
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```bash
+convert assets/siili.png -resize 120x120 -quality 85 -define webp:method=6 public/siili-120.webp
+convert assets/siili.png -resize 400x400 -quality 82 -define webp:method=6 public/siili-400.webp
+convert assets/siili.png -resize 512x512 -colors 128 public/siili-512.png   # link previews
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Comments on blog posts use Giscus: see [GISCUS_SETUP.md](GISCUS_SETUP.md).
