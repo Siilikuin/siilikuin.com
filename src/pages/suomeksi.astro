@@ -1,0 +1,53 @@
+---
+import ContactDetails from "../components/ContactDetails.astro";
+import TaskusanakirjaVideo from "../components/TaskusanakirjaVideo.astro";
+import Base from "../layouts/Base.astro";
+import { TASKUSANAKIRJA_URL } from "../lib/site";
+---
+
+<Base
+  title="Suomeksi"
+  lang="fi"
+  description="Siilikuin on Andrew Quinnin yhden hengen ohjelmistoyritys Suomessa ja ilmaisen Taskusanakirjan koti."
+>
+  <main class="px-8 md:px-12 pt-12 pb-20 max-w-7xl mx-auto relative z-10 mt-20">
+    <section class="grid lg:grid-cols-[5fr_7fr] gap-10 lg:gap-12 items-center mb-16">
+      <div>
+        <h1 class="text-3xl md:text-5xl font-bold text-fg-violet mb-6">
+          Teen hyödyllisiä ja mutkattomia ohjelmia.
+        </h1>
+        <p class="text-base md:text-lg text-fg-gray mb-4">
+          Hei, olen <a href="https://andrew-quinn.me/" class="underline hover:text-fg-violet transition-colors">Andrew Quinn</a>.
+          Siilikuin on yhden hengen ohjelmistoyritykseni Suomessa.
+        </p>
+        <p class="text-base md:text-lg text-fg-gray mb-6">
+          Tunnetuin ohjelmani on Taskusanakirja, ilmainen suomi–englanti-sanakirja. Se hakee jokaisella
+          näppäinpainalluksella ja löytää perusmuodon, vaikka kirjoittaisit sanan taivutettuna. Se toimii selaimessa,
+          myös ilman verkkoyhteyttä.
+        </p>
+        <a href={TASKUSANAKIRJA_URL} class="bg-bg-seafoam text-fg-seafoam px-6 py-3 rounded-lg hover:opacity-90 transition-opacity inline-block">
+          Kokeile Taskusanakirjaa
+        </a>
+      </div>
+      <TaskusanakirjaVideo>34 sekuntia, ei ääntä.</TaskusanakirjaVideo>
+    </section>
+
+    <div class="grid lg:grid-cols-[5fr_7fr] gap-6">
+      <section class="bg-bg-white rounded-xl shadow-sm p-6 sm:p-8">
+        <h2 class="text-2xl font-bold text-fg-violet mb-3">Tausta</h2>
+        <p class="text-sm md:text-base text-fg-gray">
+          Olen tehnyt ohjelmistoja finanssi-, terveys- ja liikennealalla, joilla yksikin virhe voi tulla kalliiksi.
+          Käytän eniten Rustia, Gota, Pythonia ja TypeScriptiä.
+        </p>
+      </section>
+      <section class="bg-bg-white rounded-xl shadow-sm p-6 sm:p-8">
+        <h2 class="text-2xl font-bold text-fg-violet mb-3">Ota yhteyttä</h2>
+        <p class="text-sm md:text-base text-fg-gray mb-6">
+          En juuri nyt etsi uusia asiakkaita, mutta minulle saa aina kirjoittaa. Opettelen vielä suomea, joten voin
+          vastata myös englanniksi.
+        </p>
+        <ContactDetails lang="fi" />
+      </section>
+    </div>
+  </main>
+</Base>

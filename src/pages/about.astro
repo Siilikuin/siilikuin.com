@@ -1,0 +1,44 @@
+---
+import CTASection from "../components/CTASection.astro";
+import Mascot from "../components/Mascot.astro";
+import Portrait from "../components/Portrait.astro";
+import Base from "../layouts/Base.astro";
+---
+
+<Base title="About">
+  <main class="px-8 md:px-12 pt-12 pb-16 max-w-6xl mx-auto relative z-10 mt-20">
+    <div class="grid md:grid-cols-[3fr_2fr] gap-12 items-center mb-24">
+      <div class="text-base md:text-lg text-fg-gray space-y-5">
+        <h1 class="text-4xl md:text-6xl font-bold text-fg-violet">About</h1>
+        <p class="text-lg md:text-xl">
+          Hi, I'm <a href="https://andrew-quinn.me/" class="underline hover:text-fg-violet transition-colors">Andrew Quinn</a>.
+          Siilikuin is my one-man software development company. I'm a dual US-EU citizen, currently living in Finland.
+        </p>
+        <p>
+          I've worked across <a href="https://www.nomentia.com/" class="underline hover:text-fg-violet transition-colors">fintech</a>, <a href="https://www.epic.com/" class="underline hover:text-fg-violet transition-colors">healthcare</a>, and <a href="https://www.teleste.com/" class="underline hover:text-fg-violet transition-colors">transportation</a> - highly regulated industries where the cost of a single software bug can be catastrophic. This experience shaped my approach: build things that are maintainable, understandable, and actually solve the problem at hand.
+        </p>
+        <p>
+          I work with Rust, Go, Python, and TypeScript primarily, but I'm tool-agnostic. The right tool is the one that
+          gets the job done and doesn't create headaches six months later.
+        </p>
+        <p>
+          Sometimes I build things because they should exist. Like <a href="https://taskusanakirja.com/" class="underline hover:text-fg-violet transition-colors">Taskusanakirja</a>, a free Finnish-English dictionary
+          that actually works the way language learners need it to, and the rest of my <a href="https://finnish.andrew-quinn.me/" class="underline hover:text-fg-violet transition-colors">Finnish learning tools</a>.
+        </p>
+      </div>
+
+      <div class="flex flex-col items-center gap-8">
+        <Portrait size={320} />
+        <div class="bg-bg-violet rounded-2xl p-8 flex flex-col items-center">
+          <Mascot size={160} class="mb-4" />
+          <p class="text-sm text-fg-gray text-center italic">
+            Siilikuin - like '<a href="https://en.wikipedia.org/wiki/Seelie" class="underline hover:text-fg-violet transition-colors">The Seelie Court</a>' plus my last name Quinn,
+            it means '<a href="https://longnow.org/talks/02007-tetlock/" class="underline hover:text-fg-violet transition-colors">hedgehog</a>-like' in Finnish.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <CTASection />
+  </main>
+</Base>

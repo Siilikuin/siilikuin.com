@@ -1,0 +1,68 @@
+---
+import CloudBackground from "../components/CloudBackground.astro";
+import Footer from "../components/Footer.astro";
+import Header from "../components/Header.astro";
+import "../styles/globals.css";
+
+interface Props {
+  title?: string;
+  description?: string;
+  lang?: "en" | "fi";
+  noindex?: boolean;
+}
+
+const DEFAULT_DESCRIPTION =
+  "Siilikuin is Andrew Quinn's one-man software company in Finland: useful, no-nonsense software, and the home of the Finnish-English dictionary Taskusanakirja.";
+
+const { title, description = DEFAULT_DESCRIPTION, lang = "en", noindex } = Astro.props;
+const fullTitle = title ? `Siilikuin | ${title}` : "Siilikuin";
+const path = Astro.url.pathname.replace(/\.html$/, "").replace(/^\/index$/, "/");
+const canonical = new URL(path, Astro.site).href;
+const image = new URL("/siili-512.jpg", Astro.site).href;
+
+/** Fetches a page of this site when a link to it is hovered or touched. */
+const speculationRules = JSON.stringify({
+  prefetch: [{ where: { href_matches: "/*" }, eagerness: "moderate" }],
+});
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F1E8E9" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1A1625" />
+    <meta property="og:site_name" content="Siilikuin" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={image} />
+    <meta name="twitter:card" content="summary" />
+    <script is:inline>
+      // Before anything is drawn. Cloud positions follow the time of day, so that they
+      // carry on from one page to the next, and a visitor's choice to pause them holds.
+      document.documentElement.style.setProperty("--clock", ((Date.now() / 1000) % 86400) + "s");
+      try {
+        if (localStorage.getItem("clouds") === "paused") document.documentElement.dataset.clouds = "paused";
+      } catch (e) { /* Storage can be blocked. */ }
+    </script>
+    <script is:inline type="speculationrules" set:html={speculationRules} />
+    {/* From quinn-design (js/analytics.js): change it there. /privacy says what it records. */}
+    <script is:inline src="/analytics.js" defer></script>
+  </head>
+  <body class="antialiased">
+    <div class="min-h-screen relative">
+      <CloudBackground />
+      <Header />
+      <slot />
+      <Footer />
+    </div>
+  </body>
+</html>

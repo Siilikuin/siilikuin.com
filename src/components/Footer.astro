@@ -1,0 +1,46 @@
+---
+import { FOUNDED_YEAR } from "../lib/site";
+import CloudToggle from "./CloudToggle.astro";
+import Mascot from "./Mascot.astro";
+---
+
+<footer lang="en" class="bg-fg-violet text-fg-white p-8 md:p-12 relative z-10">
+  <div class="max-w-7xl mx-auto grid md:grid-cols-3 gap-8">
+    <div>
+      <div class="flex items-center gap-2 mb-4">
+        <Mascot size={32} class="rounded" />
+        <p class="text-xl md:text-2xl font-bold text-bg-gray">Siilikuin</p>
+      </div>
+      <p class="text-sm md:text-base text-bg-gray">
+        Cloud, compassion, code
+      </p>
+    </div>
+    <div>
+      <h2 class="text-sm md:text-base font-semibold mb-3 text-bg-gray">Links</h2>
+      <ul class="space-y-2 text-sm md:text-base text-bg-gray">
+        <li><a href="/about" class="hover:text-bg-seafoam transition-colors">About</a></li>
+        <li><a href="/software" class="hover:text-bg-seafoam transition-colors">Software</a></li>
+        <li><a href="/suomeksi" lang="fi" class="hover:text-bg-seafoam transition-colors">Suomeksi</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="text-sm md:text-base font-semibold mb-3 text-bg-gray">Contact</h2>
+      <ul class="space-y-2 text-sm md:text-base text-bg-gray">
+        <li><a href="/contact" class="hover:text-bg-seafoam transition-colors">Email</a></li>
+        <li><a href="/contact" class="hover:text-bg-seafoam transition-colors">Schedule a call</a></li>
+        <li><a href="/contact" class="hover:text-bg-seafoam transition-colors">Business details</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="max-w-7xl mx-auto mt-8 pt-8 border-t border-bg-gray/20">
+    <p class="text-center text-sm md:text-base text-bg-gray">
+      © {FOUNDED_YEAR}-{new Date().getFullYear()} Siilikuin. All rights reserved.
+    </p>
+    <p class="text-center text-bg-gray text-xs md:text-sm mt-2">
+      Location: Finland
+    </p>
+    <p class="text-center text-bg-gray text-xs md:text-sm mt-2">
+      No cookies, no ads. <a href="/privacy" class="underline">Privacy</a> · <CloudToggle />
+    </p>
+  </div>
+</footer>

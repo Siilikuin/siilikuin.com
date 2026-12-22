@@ -1,0 +1,27 @@
+---
+import ContactDetails from "../components/ContactDetails.astro";
+import Portrait from "../components/Portrait.astro";
+import Base from "../layouts/Base.astro";
+---
+
+<Base title="Contact" description="How to reach Andrew Quinn at Siilikuin: email, a call, and the company's business details.">
+  <main class="px-8 md:px-12 pt-12 pb-20 max-w-4xl mx-auto relative z-10 mt-20">
+    <div class="flex items-center gap-8 mb-10">
+      <Portrait size={128} class="hidden sm:block" />
+      <div>
+        <h1 class="text-4xl md:text-6xl font-bold text-fg-violet mb-4">Contact</h1>
+        <p class="text-lg md:text-xl text-fg-gray max-w-2xl text-balance">
+          I'm not actively taking on new clients right now, but you're welcome to say hello.
+        </p>
+      </div>
+    </div>
+
+    <section class="bg-bg-white rounded-xl shadow-sm p-6 sm:p-8 md:p-10">
+      <p class="text-base md:text-lg text-fg-gray mb-8">
+        Email is the best way to reach me, whether it's about work or about Taskusanakirja. Rather talk? Pick a time
+        that suits you.
+      </p>
+      <ContactDetails />
+    </section>
+  </main>
+</Base>

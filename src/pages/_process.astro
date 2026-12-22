@@ -1,0 +1,132 @@
+---
+// A draft: Astro does not publish pages that start with an underscore.
+import Base from "../layouts/Base.astro";
+---
+
+<Base title="How I Work">
+  <main class="px-8 md:px-12 max-w-4xl mx-auto py-20 relative z-10">
+    <h1 class="text-5xl md:text-6xl font-bold text-fg-violet mb-8">
+      How I Work
+    </h1>
+
+    <div class="prose prose-lg text-fg-gray mb-12">
+      <p class="text-xl">
+        I've found that jumping straight into big projects usually goes badly for everyone. So I break things down into three steps that make sense.
+      </p>
+    </div>
+
+    <div class="space-y-12">
+      <section class="bg-bg-white p-8 rounded-xl shadow-sm">
+        <h3 class="text-3xl font-bold text-fg-violet mb-3">
+          Phase 1: Let's Talk
+        </h3>
+        <p class="text-xl text-fg-seafoam font-medium mb-4">
+          30 minutes to figure out if I can actually help
+        </p>
+        <p class="text-fg-gray mb-6">
+          We hop on a call and you tell me what you're trying to build. I'll ask questions about the technical stuff, timeline, and budget. By the end, we'll both know if this is a good fit.
+        </p>
+        <ul class="space-y-3 text-fg-gray">
+          <li class="flex items-start">
+            <span class="text-fg-seafoam mr-2">•</span>
+            <span><strong>Time:</strong> 30 minutes</span>
+          </li>
+          <li class="flex items-start">
+            <span class="text-fg-seafoam mr-2">•</span>
+            <span><strong>Cost:</strong> Free</span>
+          </li>
+          <li class="flex items-start">
+            <span class="text-fg-seafoam mr-2">•</span>
+            <span><strong>Outcome:</strong> We either move forward or I point you to someone who'd be better suited</span>
+          </li>
+        </ul>
+      </section>
+
+      <section class="bg-bg-white p-8 rounded-xl shadow-sm">
+        <h3 class="text-3xl font-bold text-fg-violet mb-3">
+          Phase 2: The Plan
+        </h3>
+        <p class="text-xl text-fg-seafoam font-medium mb-4">
+          2 weeks to map out what we're actually building
+        </p>
+        <p class="text-fg-gray mb-6">
+          If we decide to work together, I'll spend two weeks writing up exactly what I understand needs to be built, how I'd build it, and what it'll cost. This is about 8-10 hours of focused work, spread across evenings and weekends. I have a day job, so I only take on what I can deliver in this timeframe.
+        </p>
+        <p class="text-fg-gray mb-6">
+          You get a technical roadmap that captures all the important decisions - architecture, tools, timeline. Usually 5-10 pages of clear direction that you can hand to any competent developer.
+        </p>
+        <p class="text-fg-gray mb-6">
+          I'll ask your permission to publish a sanitized version as a case study on this site. This is how I can offer such a low price - you're helping me build my portfolio while getting a professional technical plan.
+        </p>
+        <p class="text-fg-gray mb-6 font-medium">
+          Most clients take the plan and run with it. That's the point.
+        </p>
+        <ul class="space-y-3 text-fg-gray mb-6">
+          <li class="flex items-start">
+            <span class="text-fg-seafoam mr-2">•</span>
+            <span><strong>Timeline:</strong> Delivered within 14 days</span>
+          </li>
+          <li class="flex items-start">
+            <span class="text-fg-seafoam mr-2">•</span>
+            <span><strong>Cost:</strong> €250 (discounted price in exchange for case study rights)</span>
+          </li>
+          <li class="flex items-start">
+            <span class="text-fg-seafoam mr-2">•</span>
+            <span><strong>What you get:</strong> A technical roadmap you can implement with anyone</span>
+          </li>
+          <li class="flex items-start">
+            <span class="text-fg-seafoam mr-2">•</span>
+            <span><strong>Bonus:</strong> For 30 days after delivery, I'll answer implementation questions via email (up to 2 hours total). This helps your team get unstuck without keeping me on retainer.</span>
+          </li>
+        </ul>
+      </section>
+
+      <section class="bg-bg-white p-8 rounded-xl shadow-sm">
+        <h3 class="text-3xl font-bold text-fg-violet mb-3">
+          Phase 3: Build It (Rarely)
+        </h3>
+        <p class="text-xl text-fg-seafoam font-medium mb-4">
+          1-3 months of actual development
+        </p>
+        <p class="text-fg-gray mb-6">
+          Very occasionally, I'll build the implementation myself - but this is the exception, not the rule. The whole point of Phase 2 is to give you a roadmap you can take anywhere.
+        </p>
+        <p class="text-fg-gray mb-6">
+          If I do take on development, it's because the project hits a sweet spot: technically fascinating, perfectly timed, and aligned with something I'm already exploring. This happens maybe once or twice a year.
+        </p>
+        <p class="text-fg-gray mb-6">
+          Why so selective? Taking on development means I can't help other clients with Phase 2 planning for months. Since my evenings and weekends are limited, I have to choose between helping one client build or helping many clients plan.
+        </p>
+        <ul class="space-y-3 text-fg-gray">
+          <li class="flex items-start">
+            <span class="text-fg-seafoam mr-2">•</span>
+            <span><strong>Time:</strong> 1-3 months of focused development</span>
+          </li>
+          <li class="flex items-start">
+            <span class="text-fg-seafoam mr-2">•</span>
+            <span><strong>Cost:</strong> We'll agree on terms if we get here</span>
+          </li>
+          <li class="flex items-start">
+            <span class="text-fg-seafoam mr-2">•</span>
+            <span><strong>Reality check:</strong> Don't count on this happening - the Phase 2 plan is designed to stand on its own</span>
+          </li>
+        </ul>
+      </section>
+    </div>
+
+    <section class="bg-bg-violet p-8 rounded-xl mt-16 text-center">
+      <h3 class="text-3xl font-bold text-fg-violet mb-6">
+        Want to see if I can help?
+      </h3>
+      <a 
+        href="https://calendly.com/andrew-siilikuin" 
+        class="bg-bg-seafoam text-fg-seafoam px-8 py-4 rounded-lg hover:opacity-90 transition-opacity inline-block font-medium text-lg mb-6"
+      >
+        Let's talk
+      </a>
+      <p class="text-fg-violet">
+        Email is fine too: <a href="mailto:andrew@siilikuin.com" class="underline hover:opacity-90">andrew@siilikuin.com</a>
+      </p>
+    </section>
+  </main>
+</Base>

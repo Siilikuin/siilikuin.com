@@ -1,34 +1,35 @@
 # siilikuin.com
 
-The website of [Siilikuin](https://siilikuin.com/). Next.js, exported to static
-files and served from GitHub Pages behind Cloudflare.
+The website of [Siilikuin](https://siilikuin.com/). Built with Astro to
+plain static files, and served from GitHub Pages behind Cloudflare.
 
 ## Working on it
 
 ```bash
 npm ci
-npm run dev      # http://localhost:3000
-npm run lint
-npm run build    # writes the finished site to out/
-npx serve out    # look at exactly what will be published
+npm run dev      # http://localhost:4321
+npm run check    # types
+npm run build    # writes the finished site to dist/
+npm run preview  # look at exactly what will be published
 ```
 
 ## Publishing
 
 **Every push to `master` on GitHub publishes the site**
-(`.github/workflows/deploy.yml`). `nextjs.yml` does the same job but only runs
-when started by hand.
+(`.github/workflows/deploy.yml`).
 
 ## Where things are
 
 | Path | What |
 |---|---|
-| `src/app/*/page.tsx` | The pages. A folder that starts with `_` is a draft and is not published. |
-| `src/app/layout.tsx` | The clouds, header and footer around every page |
-| `src/app/globals.css` | Colours for light and dark mode |
-| `content/blog/*.mdx` | Blog posts. `draft: true` hides one. |
+| `src/pages/` | The pages. A file that starts with `_` is a draft and is not published. |
+| `src/layouts/Base.astro` | The clouds, header and footer around every page |
+| `src/styles/globals.css` | Colours for light and dark mode |
+| `src/lib/private-details.json` | Email, booking link and business ID: see below |
+| `src/assets/andrew.jpg` | A photo of Andrew. Add one and it appears on About and Contact. |
 | `public/minisign.pub` | Public key for [Taskusanakirja](https://taskusanakirja.com/) downloads |
-| `assets/siili.png` | The full-size hedgehog; the site serves the small copies in `public/` |
+| `assets/siili.png` | The original hedgehog; the site serves the small copies in `public/` |
+| `drafts/` | An unused city background, from when the site was React |
 
 taskusanakirja.com tells people to compare its signing key with the copy here.
 If that key ever changes, change `public/minisign.pub` and
@@ -36,18 +37,42 @@ If that key ever changes, change `public/minisign.pub` and
 
 ## The clouds
 
-`CloudBackground.tsx` is plain HTML and `clouds.css` moves it, with `transform`
-only, so no JavaScript runs while they drift. What they cost is the number of
-pixels drawn per frame: before adding or enlarging one, try it on a phone.
+`CloudBackground.astro` is plain HTML and `clouds.css` moves it, with `transform`
+only, so no JavaScript runs while they drift. Where a cloud is depends on the time
+of day, so they carry on from one page to the next. What they cost is the number
+of pixels drawn per frame: before adding or enlarging one, try it on a phone.
 Phones show the first six clouds at 60 % size. The clouds stand still for people
 who ask their system for less motion, and the footer has a pause button.
 
 ## Hedgehog images
 
 ```bash
-convert assets/siili.png -resize 120x120 -quality 85 -define webp:method=6 public/siili-120.webp
-convert assets/siili.png -resize 400x400 -quality 82 -define webp:method=6 public/siili-400.webp
-convert assets/siili.png -resize 512x512 -colors 128 public/siili-512.png   # link previews
+uv run --with pillow --with numpy python assets/make-sticker.py assets/siili.png /tmp/siili.png
+convert /tmp/siili.png -resize 120x120 -quality 88 -define webp:method=6 public/siili-120.webp
+convert /tmp/siili.png -resize 400x400 -quality 85 -define webp:method=6 public/siili-400.webp
+convert -size 512x512 xc:'#F1E8E9' \( /tmp/siili.png -resize 470x470 \) -gravity center \
+  -composite -quality 85 public/siili-512.jpg   # link previews
 ```
 
-Comments on blog posts use Giscus: see [GISCUS_SETUP.md](GISCUS_SETUP.md).
+The first step cuts out the white background and leaves a white edge, so that the
+dark spikes show up on a dark page.
+
+## Email, booking link and business ID
+
+`ContactDetails.astro` puts these in the page encrypted, and a visitor's browser
+does about half a second of work to show them (`src/lib/puzzle.ts`). To use them
+anywhere else, link to `/contact`. `npm run build` ends by checking that none of
+the values in `private-details.json` can be read in `dist/`, and fails if one can.
+
+This keeps them from bots that read the website, not from anyone who reads this
+repository.
+
+## Privacy
+
+`src/pages/privacy.astro` describes what the analytics script really does
+(PostHog, cookieless, EU). Change the page when the script changes.
+
+## Old addresses
+
+The blog and the case studies are gone (they are in git history). Their old
+addresses forward to `/software`: see `redirects` in `astro.config.mjs`.
