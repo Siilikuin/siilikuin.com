@@ -52,6 +52,10 @@ describe("the puzzle", () => {
     );
   });
 
+  it("keeps an invisible mark at the start", async () => {
+    expect(await unlock(await lock("\uFEFFhello", FAST), FAST)).toBe("\uFEFFhello");
+  });
+
   it("refuses a puzzle with any bit changed", async () => {
     const field = fc.constantFrom("salt" as const, "iv" as const, "data" as const);
     await fc.assert(

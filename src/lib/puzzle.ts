@@ -43,5 +43,5 @@ export async function lock(text: string, iterations = ITERATIONS): Promise<Puzzl
 export async function unlock({ salt, iv, data }: Puzzle, iterations = ITERATIONS): Promise<string> {
   const key = await workOutKey(decode(salt), iterations, "decrypt");
   const text = await crypto.subtle.decrypt({ name: "AES-GCM", iv: decode(iv) }, key, decode(data));
-  return new TextDecoder().decode(text);
+  return new TextDecoder("utf-8", { ignoreBOM: true }).decode(text); // which, despite its name, keeps a leading U+FEFF
 }
