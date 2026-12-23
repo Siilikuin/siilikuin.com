@@ -15,21 +15,28 @@ const MENU_ID = "mobile-menu";
     class="p-2 text-fg-gray hover:text-fg-violet hover:bg-bg-violet rounded-lg transition-colors flex items-center gap-2"
   >
     <span class="text-sm font-medium">Menu</span>
-    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+    <svg
+      class="w-6 h-6"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      aria-hidden="true"
+    >
       <path d="M4 6h16M4 12h16M4 18h16"></path>
     </svg>
   </button>
 
   <nav id={MENU_ID} popover="auto" aria-label="Main" class="mobile-menu bg-bg-white p-6 shadow-2xl">
-    {
-      navigation.map((item) => (
-        <a
-          href={item.href} lang={item.lang}
-          class:list={["block px-4 py-3 font-medium hover:bg-bg-violet rounded-lg transition-colors", navItemColor(item)]}
-        >
-          {item.label}
-        </a>
-      ))
-    }
+    {navigation.map((item) => (
+      <a
+        href={item.href}
+        lang={item.lang}
+        class:list={["block px-4 py-3 font-medium hover:bg-bg-violet rounded-lg transition-colors", navItemColor(item)]}
+      >
+        {item.label}
+      </a>
+    ))}
   </nav>
 </div>

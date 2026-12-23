@@ -13,7 +13,11 @@ let motion: EventTarget & { matches: boolean };
 let hidden: boolean;
 let askedFor: string[];
 
-function open({ lessMotion = false, saveData = undefined as boolean | undefined, html = "<video data-autoplay></video>" } = {}) {
+function open({
+  lessMotion = false,
+  saveData = undefined as boolean | undefined,
+  html = "<video data-autoplay></video>",
+} = {}) {
   document.body.innerHTML = html;
   video = document.querySelector("video")!;
   paused = true;

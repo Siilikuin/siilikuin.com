@@ -19,7 +19,11 @@ describe("the puzzle", () => {
   }, 30_000);
 
   it("can still open a puzzle made earlier", async () => {
-    const earlier: Puzzle = {"salt":"cDn6EB/g27Z91cYK9C8DkA==","iv":"A+AZNGgW42oKF+0h","data":"5/18ZTFFKcSP/DQxSRfSLCeF2bMEQE3Ur2LfsdgUbcAB"};
+    const earlier: Puzzle = {
+      salt: "cDn6EB/g27Z91cYK9C8DkA==",
+      iv: "A+AZNGgW42oKF+0h",
+      data: "5/18ZTFFKcSP/DQxSRfSLCeF2bMEQE3Ur2LfsdgUbcAB",
+    };
     expect(await unlock(earlier, FAST)).toBe("Hyvää päivää");
   });
 

@@ -13,19 +13,23 @@ import { TASKUSANAKIRJA_URL } from "../lib/site";
   <main class="px-8 md:px-12 pt-12 pb-20 max-w-7xl mx-auto relative z-10 mt-20">
     <section class="grid lg:grid-cols-[5fr_7fr] gap-10 lg:gap-12 items-center mb-16">
       <div>
-        <h1 class="text-3xl md:text-5xl font-bold text-fg-violet mb-6">
-          Teen hyödyllisiä ja mutkattomia ohjelmia.
-        </h1>
+        <h1 class="text-3xl md:text-5xl font-bold text-fg-violet mb-6">Teen hyödyllisiä ja mutkattomia ohjelmia.</h1>
         <p class="text-base md:text-lg text-fg-gray mb-4">
-          Hei, olen <a href="https://andrew-quinn.me/" class="underline hover:text-fg-violet transition-colors">Andrew Quinn</a>.
-          Siilikuin on yhden hengen ohjelmistoyritykseni Suomessa.
+          Hei, olen{" "}
+          <a href="https://andrew-quinn.me/" class="underline hover:text-fg-violet transition-colors">
+            Andrew Quinn
+          </a>
+          . Siilikuin on yhden hengen ohjelmistoyritykseni Suomessa.
         </p>
         <p class="text-base md:text-lg text-fg-gray mb-6">
           Tunnetuin ohjelmani on Taskusanakirja, ilmainen suomi–englanti-sanakirja. Se hakee jokaisella
           näppäinpainalluksella ja löytää perusmuodon, vaikka kirjoittaisit sanan taivutettuna. Se toimii selaimessa,
           myös ilman verkkoyhteyttä.
         </p>
-        <a href={TASKUSANAKIRJA_URL} class="bg-bg-seafoam text-fg-seafoam px-6 py-3 rounded-lg hover:opacity-90 transition-opacity inline-block">
+        <a
+          href={TASKUSANAKIRJA_URL}
+          class="bg-bg-seafoam text-fg-seafoam px-6 py-3 rounded-lg hover:opacity-90 transition-opacity inline-block"
+        >
           Kokeile Taskusanakirjaa
         </a>
       </div>

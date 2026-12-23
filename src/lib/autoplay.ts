@@ -38,9 +38,7 @@ export function startVideos() {
   const lessMotion = matchMedia("(prefers-reduced-motion: reduce)");
   const { connection } = navigator as Navigator & { connection?: { saveData?: boolean } };
   if (lessMotion.matches || connection?.saveData) return;
-  document
-    .querySelectorAll<HTMLVideoElement>("video[data-autoplay]")
-    .forEach((video) => {
-      playWhileVisible(video, lessMotion);
-    });
+  document.querySelectorAll<HTMLVideoElement>("video[data-autoplay]").forEach((video) => {
+    playWhileVisible(video, lessMotion);
+  });
 }

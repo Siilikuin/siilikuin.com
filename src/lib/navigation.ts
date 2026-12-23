@@ -15,6 +15,4 @@ export const navigation: NavItem[] = [
 ];
 
 export const navItemColor = (item: NavItem) =>
-  item.accent
-    ? "text-fg-seafoam hover:text-fg-violet"
-    : "text-fg-gray hover:text-fg-seafoam";
+  item.accent ? "text-fg-seafoam hover:text-fg-violet" : "text-fg-gray hover:text-fg-seafoam";

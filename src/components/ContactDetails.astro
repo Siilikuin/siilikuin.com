@@ -39,7 +39,8 @@ const LABELS = {
     businessId: "Y-tunnus",
     location: "Sijainti",
     country: "Suomi",
-    fallback: "Tämä vaatii JavaScriptin. Voit silti kirjoittaa: osoite on andrew, ja verkkotunnus on sama kuin tällä sivustolla.",
+    fallback:
+      "Tämä vaatii JavaScriptin. Voit silti kirjoittaa: osoite on andrew, ja verkkotunnus on sama kuin tällä sivustolla.",
   },
 };
 
@@ -66,7 +67,9 @@ const link = "text-fg-seafoam underline hover:text-fg-violet transition-colors";
       type="button"
       data-show
       class="bg-bg-seafoam text-fg-seafoam px-6 py-3 rounded-lg hover:opacity-90 transition-opacity cursor-pointer aria-disabled:cursor-progress"
-    >{labels.show}</button>
+    >
+      {labels.show}
+    </button>
     <p class="text-xs md:text-sm text-fg-gray mt-3">{labels.why}</p>
   </div>
 
@@ -78,11 +81,17 @@ const link = "text-fg-seafoam underline hover:text-fg-violet transition-colors";
         type="button"
         data-copy
         class="border border-fg-violet-soft text-fg-violet-soft px-3 py-1 rounded-lg text-sm hover:bg-fg-violet-soft hover:text-bg-base transition-colors cursor-pointer"
-      >{labels.copy}</button>
+      >
+        {labels.copy}
+      </button>
       <span data-copy-status role="status" class="text-sm font-normal text-fg-gray"></span>
     </dd>
     <dt>{labels.call}</dt>
-    <dd><a data-calendly class={link}>{labels.book}</a></dd>
+    <dd>
+      <a data-calendly class={link}>
+        {labels.book}
+      </a>
+    </dd>
     <dt>{labels.company}</dt>
     <dd>Siilikuin</dd>
     <dt>{labels.owner}</dt>
@@ -94,7 +103,9 @@ const link = "text-fg-seafoam underline hover:text-fg-violet transition-colors";
   </dl>
 
   <p data-status role="status" class="min-h-6 mt-3 text-sm text-fg-gray"></p>
-  <p data-fallback class="text-fg-gray">{labels.fallback}</p>
+  <p data-fallback class="text-fg-gray">
+    {labels.fallback}
+  </p>
 </contact-details>
 
 <style>

@@ -27,7 +27,10 @@ import { VIDEO_URL, VIDEO_YOUTUBE_URL } from "../lib/site";
     <source src={VIDEO_URL} type="video/mp4" />
   </video>
   <figcaption class="text-sm text-fg-gray mt-3 text-center">
-    <slot>34 seconds, no sound.</slot> <a href={VIDEO_YOUTUBE_URL} class="underline hover:text-fg-violet transition-colors">YouTube</a>
+    <slot>34 seconds, no sound.</slot>{" "}
+    <a href={VIDEO_YOUTUBE_URL} class="underline hover:text-fg-violet transition-colors">
+      YouTube
+    </a>
   </figcaption>
 </figure>
 

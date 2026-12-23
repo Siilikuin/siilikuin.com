@@ -17,16 +17,14 @@ const [photo] = Object.values(
 );
 ---
 
-{
-  photo && (
-    <Image
-      src={photo.default}
-      alt="Andrew Quinn"
-      width={size}
-      height={size}
-      densities={[1, 2]}
-      fit="cover"
-      class:list={["rounded-2xl", className]}
-    />
-  )
-}
+{photo && (
+  <Image
+    src={photo.default}
+    alt="Andrew Quinn"
+    width={size}
+    height={size}
+    densities={[1, 2]}
+    fit="cover"
+    class:list={["rounded-2xl", className]}
+  />
+)}

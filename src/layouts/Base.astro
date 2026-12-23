@@ -51,7 +51,9 @@ const speculationRules = JSON.stringify({
       document.documentElement.style.setProperty("--clock", ((Date.now() / 1000) % 86400) + "s");
       try {
         if (localStorage.getItem("clouds") === "paused") document.documentElement.dataset.clouds = "paused";
-      } catch (e) { /* Storage can be blocked. */ }
+      } catch (e) {
+        /* Storage can be blocked. */
+      }
     </script>
     <script is:inline type="speculationrules" set:html={speculationRules} />
     {/* From quinn-design (js/analytics.js): change it there. /privacy says what it records. */}

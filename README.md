@@ -20,16 +20,16 @@ npm run preview  # look at exactly what will be published
 
 ## Where things are
 
-| Path | What |
-|---|---|
-| `src/pages/` | The pages. A file that starts with `_` is a draft and is not published. |
-| `src/layouts/Base.astro` | The clouds, header and footer around every page |
-| `src/styles/globals.css` | Colours for light and dark mode |
-| `src/lib/private-details.json` | Email, booking link and business ID: see below |
-| `src/assets/andrew.jpg` | The portrait on About and Contact, made with AI from photos of Andrew. Replace or remove the file to change it. |
-| `public/minisign.pub` | Public key for [Taskusanakirja](https://taskusanakirja.com/) downloads |
-| `assets/siili.png` | The original hedgehog; the site serves the small copies in `public/` |
-| `drafts/` | An unused city background, from when the site was React |
+| Path                           | What                                                                                                            |
+| ------------------------------ | --------------------------------------------------------------------------------------------------------------- |
+| `src/pages/`                   | The pages. A file that starts with `_` is a draft and is not published.                                         |
+| `src/layouts/Base.astro`       | The clouds, header and footer around every page                                                                 |
+| `src/styles/globals.css`       | Colours for light and dark mode                                                                                 |
+| `src/lib/private-details.json` | Email, booking link and business ID: see below                                                                  |
+| `src/assets/andrew.jpg`        | The portrait on About and Contact, made with AI from photos of Andrew. Replace or remove the file to change it. |
+| `public/minisign.pub`          | Public key for [Taskusanakirja](https://taskusanakirja.com/) downloads                                          |
+| `assets/siili.png`             | The original hedgehog; the site serves the small copies in `public/`                                            |
+| `drafts/`                      | An unused city background, from when the site was React                                                         |
 
 taskusanakirja.com tells people to compare its signing key with the copy here.
 If that key ever changes, change `public/minisign.pub` and
