@@ -6,6 +6,9 @@ updates:
     cooldown: { default-days: 7 } # a hijacked release is usually found within days
     groups:
       npm: { patterns: ["*"] }
+    ignore: # these follow the Node version in .node-version
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: github-actions
     directory: /
     schedule: { interval: monthly }
