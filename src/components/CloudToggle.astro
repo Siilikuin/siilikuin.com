@@ -5,24 +5,7 @@
 <button type="button" data-cloud-toggle class="underline cursor-pointer motion-reduce:hidden">Pause the clouds</button>
 
 <script>
-  const root = document.documentElement;
-  const button = document.querySelector<HTMLButtonElement>("[data-cloud-toggle]");
+  import { setUpCloudToggle } from "../lib/clouds";
 
-  const show = () => {
-    if (button) button.textContent = root.dataset.clouds ? "Let the clouds drift" : "Pause the clouds";
-  };
-
-  button?.addEventListener("click", () => {
-    const pause = !root.dataset.clouds;
-    if (pause) root.dataset.clouds = "paused";
-    else delete root.dataset.clouds;
-    try {
-      if (pause) localStorage.setItem("clouds", "paused");
-      else localStorage.removeItem("clouds");
-    } catch {
-      // Storage can be blocked; the button still works on this page.
-    }
-    show();
-  });
-  show();
+  setUpCloudToggle(document.querySelector("[data-cloud-toggle]")!);
 </script>
