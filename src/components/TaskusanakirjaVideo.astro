@@ -27,51 +27,16 @@ import { VIDEO_URL, VIDEO_YOUTUBE_URL } from "../lib/site";
     <source src={VIDEO_URL} type="video/mp4" />
   </video>
   <figcaption class="text-sm text-fg-gray mt-3 text-center">
-    <slot>34 seconds, no sound.</slot> <a href={VIDEO_YOUTUBE_URL} class="underline hover:text-fg-violet transition-colors">YouTube</a>
+    <slot>34 seconds, no sound.</slot>{" "}
+    <a href={VIDEO_YOUTUBE_URL} class="underline hover:text-fg-violet transition-colors">
+      YouTube
+    </a>
   </figcaption>
 </figure>
 
 <script>
-  const VISIBLE_PART = 0.4;
+  import { startVideos } from "../lib/autoplay";
 
-  const lessMotion = matchMedia("(prefers-reduced-motion: reduce)");
-  const { connection } = navigator as Navigator & { connection?: { saveData?: boolean } };
-
-  function playWhileVisible(video: HTMLVideoElement) {
-    let pausedByVisitor = false;
-    let pausedByUs = false;
-
-    const pause = () => {
-      if (video.paused) return;
-      pausedByUs = true;
-      video.pause();
-    };
-
-    video.addEventListener("play", () => (pausedByVisitor = false));
-    video.addEventListener("pause", () => {
-      // Browsers may also pause a video in a hidden tab.
-      if (!pausedByUs && !document.hidden) pausedByVisitor = true;
-      pausedByUs = false;
-    });
-
-    new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) pause();
-        else if (!pausedByVisitor && !lessMotion.matches) {
-          // A browser may refuse, for example in low power mode. The play button is still there.
-          video.play().catch(() => {});
-        }
-      },
-      { threshold: VISIBLE_PART },
-    ).observe(video);
-    lessMotion.addEventListener("change", () => lessMotion.matches && pause());
-  }
-
-  function start() {
-    if (lessMotion.matches || connection?.saveData) return;
-    document.querySelectorAll<HTMLVideoElement>("video[data-autoplay]").forEach(playWhileVisible);
-  }
-
-  if (document.readyState === "complete") start();
-  else addEventListener("load", start, { once: true });
+  if (document.readyState === "complete") startVideos();
+  else addEventListener("load", startVideos, { once: true });
 </script>

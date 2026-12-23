@@ -5,21 +5,31 @@ import Base from "../layouts/Base.astro";
 const link = "underline hover:text-fg-violet transition-colors";
 ---
 
-<Base title="Privacy" description="What siilikuin.com records about its visitors: anonymous visit counts, no cookies, no ads.">
+<Base
+  title="Privacy"
+  description="What siilikuin.com records about its visitors: anonymous visit counts, no cookies, no ads."
+>
   <main class="px-8 md:px-12 pt-12 pb-20 max-w-3xl mx-auto relative z-10 mt-20">
     <h1 class="text-4xl md:text-5xl font-bold text-fg-violet mb-3">Privacy</h1>
-    <p class="text-sm text-fg-gray mb-8">Last updated: <time datetime="2026-12-22">22 December 2026</time></p>
+    <p class="text-sm text-fg-gray mb-8">
+      Last updated: <time datetime="2026-12-22">22 December 2026</time>
+    </p>
 
     <div class="bg-bg-white rounded-xl shadow-sm p-6 sm:p-8 md:p-10 space-y-4 text-base text-fg-gray [&_h2]:text-xl [&_h2]:font-bold [&_h2]:text-fg-violet [&_h2]:pt-4">
       <p class="text-lg">
-        In short: I count visits, without cookies and without knowing who you are. There are no ads, and I don't sell data.
+        In short: I count visits, without cookies and without knowing who you are. There are no ads, and I don't sell
+        data.
       </p>
 
       <h2>Counting visits</h2>
       <p>
-        I use <a href="https://posthog.com/privacy" class={link}>PostHog</a> to see which pages are read, which sites
-        visitors come from, and which downloads, videos and outside links they open. It also records the type of browser,
-        system and screen, the language, the time zone, and how fast the page loaded.
+        I use{" "}
+        <a href="https://posthog.com/privacy" class={link}>
+          PostHog
+        </a>{" "}
+        to see which pages are read, which sites visitors come from, and which downloads, videos and outside links they
+        open. It also records the type of browser, system and screen, the language, the time zone, and how fast the page
+        loaded.
       </p>
       <p>
         It runs in cookieless mode, which stores nothing in your browser. PostHog turns your IP address and browser type
@@ -30,8 +40,8 @@ const link = "underline hover:text-fg-violet transition-colors";
 
       <h2>Hosting</h2>
       <p>
-        GitHub Pages and Cloudflare deliver this site and its video. Like any host, they see your IP address and what you
-        asked for, and they may handle it outside the EU.
+        GitHub Pages and Cloudflare deliver this site and its video. Like any host, they see your IP address and what
+        you asked for, and they may handle it outside the EU.
       </p>
 
       <h2>In your browser</h2>
@@ -40,15 +50,24 @@ const link = "underline hover:text-fg-violet transition-colors";
       <h2>If you contact me</h2>
       <p>
         I use what you send me to answer you, and I delete it if you ask. Calls are booked through{" "}
-        <a href="https://calendly.com/legal/privacy-notice" class={link}>Calendly</a>, which has its own privacy notice.
+        <a href="https://calendly.com/legal/privacy-notice" class={link}>
+          Calendly
+        </a>
+        , which has its own privacy notice.
       </p>
 
       <h2>Your rights</h2>
       <p>
-        You can ask to see, correct or delete what I hold about you, or object to the counting. Any common ad blocker also
-        stops it. <a href="/contact" class={link}>Write to me</a>: Siilikuin, which is Andrew Quinn in Finland, is
-        responsible for the data. You can also complain to the{" "}
-        <a href="https://tietosuoja.fi/en/home" class={link}>Finnish Data Protection Ombudsman</a>.
+        You can ask to see, correct or delete what I hold about you, or object to the counting. Any common ad blocker
+        also stops it.{" "}
+        <a href="/contact" class={link}>
+          Write to me
+        </a>
+        : Siilikuin, which is Andrew Quinn in Finland, is responsible for the data. You can also complain to the{" "}
+        <a href="https://tietosuoja.fi/en/home" class={link}>
+          Finnish Data Protection Ombudsman
+        </a>
+        .
       </p>
     </div>
   </main>

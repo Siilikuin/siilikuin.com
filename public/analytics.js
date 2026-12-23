@@ -7,7 +7,7 @@
 // Addresses lose everything after "#" and "?" for the same reason, except campaign tags.
 (() => {
   "use strict";
-  const KEY = "phc_vMMtMq9jLCu6JGyea3fFsxU3edtADYnRG28ffofHnSHM"; // public: it can only send
+  const KEY = "phc_vMMtMq9jLCu6JGyea3fFsxU3edtADYnRG28ffofHnSHM"; // public: it can only send. gitleaks:allow
   const API = "https://eu.i.posthog.com";
   const LIBRARY = "https://eu-assets.i.posthog.com/static/array.js";
   const KEPT_PARAMS = /^(utm_[a-z]+|ref)$/;
@@ -32,9 +32,14 @@
     return url.href;
   };
 
+  const fileName = (url) => {
+    const last = url.pathname.split("/").pop();
+    try { return decodeURIComponent(last); } catch { return last; } // a stray %, as in /100%
+  };
+
   /** The event a click on a link stands for, if any. */
   const eventFor = (url) => {
-    const file = decodeURIComponent(url.pathname.split("/").pop());
+    const file = fileName(url);
     if (/^\/video\//.test(url.pathname) || /(^|\.)(youtube\.com|youtu\.be)$/.test(url.hostname)) return ["video opened", {}];
     const release = /^\/([^/]+\/[^/]+)\/releases\/download\/([^/]+)\//.exec(url.pathname);
     if (url.hostname === "github.com" && release) return ["download", { file, repository: release[1], release: release[2] }];

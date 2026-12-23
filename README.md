@@ -8,28 +8,45 @@ plain static files, and served from GitHub Pages behind Cloudflare.
 ```bash
 npm ci
 npm run dev      # http://localhost:4321
-npm run check    # types
-npm run build    # writes the finished site to dist/
+npm run format   # tidy the code
+npm run verify   # everything a pull request must pass; ends with a build in dist/
+npm run mutate   # about a minute: does every change to the logic make a test fail?
 npm run preview  # look at exactly what will be published
+```
+
+## Tests
+
+`tests/` covers the logic in `src/lib/` and `scripts/`. Keep logic out of
+`.astro` files, because the mutation tests can't reach it there.
+
+Some tests try random input, different on every run. A failure prints its seed
+and the smallest input that fails. To repeat it, or to look for longer:
+
+```bash
+FUZZ_SEED=1177904377 npm test
+FUZZ_RUNS=20000 npm test
 ```
 
 ## Publishing
 
-**Every push to `master` on GitHub publishes the site**
-(`.github/workflows/deploy.yml`).
+1. Open a pull request. `Check` runs `npm run verify` on it.
+2. Merge it. **Every push to `master` publishes the site**
+   (`.github/workflows/deploy.yml`), after the same checks.
+
+To undo a release, revert its merge and publish that the same way.
 
 ## Where things are
 
-| Path | What |
-|---|---|
-| `src/pages/` | The pages. A file that starts with `_` is a draft and is not published. |
-| `src/layouts/Base.astro` | The clouds, header and footer around every page |
-| `src/styles/globals.css` | Colours for light and dark mode |
-| `src/lib/private-details.json` | Email, booking link and business ID: see below |
-| `src/assets/andrew.jpg` | The portrait on About and Contact, made with AI from photos of Andrew. Replace or remove the file to change it. |
-| `public/minisign.pub` | Public key for [Taskusanakirja](https://taskusanakirja.com/) downloads |
-| `assets/siili.png` | The original hedgehog; the site serves the small copies in `public/` |
-| `drafts/` | An unused city background, from when the site was React |
+| Path                           | What                                                                                                            |
+| ------------------------------ | --------------------------------------------------------------------------------------------------------------- |
+| `src/pages/`                   | The pages. A file that starts with `_` is a draft and is not published.                                         |
+| `src/layouts/Base.astro`       | The clouds, header and footer around every page                                                                 |
+| `src/styles/globals.css`       | Colours for light and dark mode                                                                                 |
+| `src/lib/private-details.json` | Email, booking link and business ID: see below                                                                  |
+| `src/assets/andrew.jpg`        | The portrait on About and Contact, made with AI from photos of Andrew. Replace or remove the file to change it. |
+| `public/minisign.pub`          | Public key for [Taskusanakirja](https://taskusanakirja.com/) downloads                                          |
+| `assets/siili.png`             | The original hedgehog; the site serves the small copies in `public/`                                            |
+| `drafts/`                      | An unused city background, from when the site was React                                                         |
 
 taskusanakirja.com tells people to compare its signing key with the copy here.
 If that key ever changes, change `public/minisign.pub` and
@@ -62,7 +79,8 @@ dark spikes show up on a dark page.
 `ContactDetails.astro` puts these in the page encrypted, and a visitor's browser
 does about half a second of work to show them (`src/lib/puzzle.ts`). To use them
 anywhere else, link to `/contact`. `npm run build` ends by checking that none of
-the values in `private-details.json` can be read in `dist/`, and fails if one can.
+the values in `private-details.json` can be read in `dist/`, also disguised (as
+HTML entities or base64, say), and fails if one can.
 
 This keeps them from bots that read the website, not from anyone who reads this
 repository.

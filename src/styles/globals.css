@@ -2,18 +2,18 @@
 
 :root {
   /* Background colors - lighter values for surfaces */
-  --bg-base: #F1E8E9ff;        /* Lavender Blush - main background */
-  --bg-white: #FEFEFEff;       /* Clean white - card backgrounds */
-  --bg-violet: #E8E5F0ff;      /* Light violet - subtle sections */
-  --bg-gray: #E5E8EFff;        /* Light gray - neutral sections */
-  --bg-seafoam: #E5F7FAff;     /* Seafoam - light blue/green accent sections */
-  
+  --bg-base: #f1e8e9ff; /* Lavender Blush - main background */
+  --bg-white: #fefefeff; /* Clean white - card backgrounds */
+  --bg-violet: #e8e5f0ff; /* Light violet - subtle sections */
+  --bg-gray: #e5e8efff; /* Light gray - neutral sections */
+  --bg-seafoam: #e5f7faff; /* Seafoam - light blue/green accent sections */
+
   /* Foreground colors - darker values for text/content */
-  --fg-violet: #2A2340ff;      /* Dark violet - primary headings (darker than original) */
-  --fg-violet-soft: #433B61ff; /* Original violet - secondary headings */
-  --fg-gray: #4A5268ff;        /* Dark gray - body text (darker than original) */
-  --fg-seafoam: #13606Fff;     /* Dark seafoam - links/accents, readable on a cloud too */
-  --fg-white: #FEFEFEff;       /* White - text on dark backgrounds */
+  --fg-violet: #2a2340ff; /* Dark violet - primary headings (darker than original) */
+  --fg-violet-soft: #433b61ff; /* Original violet - secondary headings */
+  --fg-gray: #4a5268ff; /* Dark gray - body text (darker than original) */
+  --fg-seafoam: #13606fff; /* Dark seafoam - links/accents, readable on a cloud too */
+  --fg-white: #fefefeff; /* White - text on dark backgrounds */
 }
 
 /* Point at the variables above, so that the classes follow light and dark mode.
@@ -34,17 +34,17 @@
 @media (prefers-color-scheme: dark) {
   :root {
     /* Inverted for dark mode */
-    --bg-base: #1A1625ff;
-    --bg-white: #2A2340ff;
-    --bg-violet: #332C4Aff;
-    --bg-gray: #3A3F52ff;
-    --bg-seafoam: #1A4A54ff;
-    
-    --fg-violet: #E8E5F0ff;
-    --fg-violet-soft: #C8C3D8ff;
-    --fg-gray: #A8B3D1ff;
-    --fg-seafoam: #84DEF0ff;
-    --fg-white: #FEFEFEff;
+    --bg-base: #1a1625ff;
+    --bg-white: #2a2340ff;
+    --bg-violet: #332c4aff;
+    --bg-gray: #3a3f52ff;
+    --bg-seafoam: #1a4a54ff;
+
+    --fg-violet: #e8e5f0ff;
+    --fg-violet-soft: #c8c3d8ff;
+    --fg-gray: #a8b3d1ff;
+    --fg-seafoam: #84def0ff;
+    --fg-white: #fefefeff;
   }
 }
 

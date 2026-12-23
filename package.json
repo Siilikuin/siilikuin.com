@@ -5,15 +5,40 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "postbuild": "node scripts/check-private-details.mjs",
+    "postbuild": "node scripts/check-private-details.ts",
     "preview": "astro preview",
-    "check": "astro check"
+    "check": "astro check",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "unused": "knip",
+    "test": "vitest run",
+    "mutate": "FUZZ_SEED=1 stryker run",
+    "verify": "npm run format:check && npm run lint && npm run check && npm run unused && npm test && npm run build"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "@eslint/js": "^10.0.1",
+    "@stryker-mutator/core": "^10.2.0",
+    "@stryker-mutator/vitest-runner": "^10.2.0",
     "@tailwindcss/vite": "^4.3.5",
+    "@types/jsdom": "^30.0.0",
+    "@types/node": "^22.20.8",
     "astro": "^7.5.3",
+    "eslint": "^10.17.0",
+    "eslint-plugin-astro": "^3.2.3",
+    "fast-check": "^5.0.1",
+    "jsdom": "^31.3.0",
+    "knip": "^6.57.0",
+    "prettier": "^3.10.3",
+    "prettier-plugin-astro": "^1.1.2",
     "tailwindcss": "^4.3.5",
-    "typescript": "^6.0.3"
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.77.0",
+    "vitest": "^5.1.2"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
   }
 }

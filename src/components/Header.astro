@@ -21,8 +21,12 @@ import MobileMenu from "./MobileMenu.astro";
         {navigation.map((item) => (
           <li>
             <a
-              href={item.href} lang={item.lang}
-              class:list={["px-4 py-2 text-sm font-medium hover:bg-bg-violet rounded-lg transition-colors", navItemColor(item)]}
+              href={item.href}
+              lang={item.lang}
+              class:list={[
+                "px-4 py-2 text-sm font-medium hover:bg-bg-violet rounded-lg transition-colors",
+                navItemColor(item),
+              ]}
             >
               {item.label}
             </a>
